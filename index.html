@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Math Practice | Cálculo Mental</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        ignoreHtmlClass: 'no-mathjax'
+      },
+      chtml: { scale: 1.05 },
+      startup: {
+        typeset: false,
+        ready: function () {
+          MathJax.startup.defaultReady();
+          MathJax.startup.promise.then(function () {
+            if (typeof window.__mmTypeset === "function") window.__mmTypeset();
+          });
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <!-- Tailwind utilities, pre-compiled (no external CSS framework needed) -->
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-bottom-20{bottom:-5rem}.-right-10{right:-2.5rem}.-top-16{top:-4rem}.right-24{right:6rem}.mx-auto{margin-left:auto;margin-right:auto}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.mr-1\.5{margin-right:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-36{height:9rem}.h-40{height:10rem}.h-5{height:1.25rem}.h-56{height:14rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2\.5{width:.625rem}.w-36{width:9rem}.w-40{width:10rem}.w-5{width:1.25rem}.w-56{width:14rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-6xl{max-width:72rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-rotate-90{--tw-rotate:-90deg}.-rotate-90,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-3{row-gap:.75rem}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-white\/25{border-color:hsla(0,0%,100%,.25)}.border-white\/30{border-color:hsla(0,0%,100%,.3)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-pink-400\/20{background-color:rgba(244,114,182,.2)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/25{background-color:hsla(0,0%,100%,.25)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-amber-50{--tw-gradient-from:#fffbeb var(--tw-gradient-from-position);--tw-gradient-to:rgba(255,251,235,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-50{--tw-gradient-from:#ecfdf5 var(--tw-gradient-from-position);--tw-gradient-to:rgba(236,253,245,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-indigo-50{--tw-gradient-from:#eef2ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(238,242,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-orange-50{--tw-gradient-from:#fff7ed var(--tw-gradient-from-position);--tw-gradient-to:rgba(255,247,237,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-50{--tw-gradient-from:#f0f9ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(240,249,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.to-yellow-50{--tw-gradient-to:#fefce8 var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pl-1{padding-left:.25rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.align-middle{vertical-align:middle}.font-display{font-family:Outfit,Inter,system-ui,sans-serif}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.normal-case{text-transform:none}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/80{color:hsla(0,0%,100%,.8)}.text-white\/85{color:hsla(0,0%,100%,.85)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-60{opacity:.6}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-indigo-900\/20{--tw-shadow-color:rgba(49,46,129,.2);--tw-shadow:var(--tw-shadow-colored)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.selection\:bg-indigo-200 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(199 210 254/var(--tw-bg-opacity,1))}.selection\:bg-indigo-200 ::selection{--tw-bg-opacity:1;background-color:rgb(199 210 254/var(--tw-bg-opacity,1))}.selection\:text-indigo-950 ::-moz-selection{--tw-text-opacity:1;color:rgb(30 27 75/var(--tw-text-opacity,1))}.selection\:text-indigo-950 ::selection{--tw-text-opacity:1;color:rgb(30 27 75/var(--tw-text-opacity,1))}.selection\:bg-indigo-200::-moz-selection{--tw-bg-opacity:1;background-color:rgb(199 210 254/var(--tw-bg-opacity,1))}.selection\:bg-indigo-200::selection{--tw-bg-opacity:1;background-color:rgb(199 210 254/var(--tw-bg-opacity,1))}.selection\:text-indigo-950::-moz-selection{--tw-text-opacity:1;color:rgb(30 27 75/var(--tw-text-opacity,1))}.selection\:text-indigo-950::selection{--tw-text-opacity:1;color:rgb(30 27 75/var(--tw-text-opacity,1))}.last\:border-b-0:last-child{border-bottom-width:0}.hover\:border-indigo-300:hover{--tw-border-opacity:1;border-color:rgb(165 180 252/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.hover\:bg-indigo-50\/40:hover{background-color:rgba(238,242,255,.4)}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:cursor-default:disabled{cursor:default}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:bg-slate-50:disabled{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.disabled\:text-slate-500:disabled{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:block{display:block}.sm\:inline-block{display:inline-block}.sm\:h-16{height:4rem}.sm\:w-16{width:4rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:self-center{align-self:center}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:mx-0{margin-left:0;margin-right:0}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-start{justify-content:flex-start}.md\:text-left{text-align:left}}@media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:text-5xl{font-size:3rem;line-height:1}}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1e1b4b;
+      --brand-1: #6366f1;
+      --brand-2: #0ea5e9;
+      --brand-3: #ec4899;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #0f172a;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(1200px 600px at -10% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(14, 165, 233, 0.16), transparent 60%),
+        radial-gradient(900px 600px at 50% 120%, rgba(236, 72, 153, 0.10), transparent 60%),
+        #f5f7ff;
+    }
+
+    .font-display { font-family: 'Outfit', 'Inter', system-ui, sans-serif; }
+
+    /* ---------- Decorative background (non-interactive) ---------- */
+    .math-backdrop {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none; user-select: none; overflow: hidden;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at 50% 40%, black 30%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 40%, black 30%, transparent 85%);
+    }
+    .math-float-item {
+      position: absolute; font-family: 'Outfit', sans-serif; font-weight: 800;
+      color: rgba(79, 70, 229, 0.12); line-height: 1;
+      animation: gentleMathFloat var(--float-dur, 16s) ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+    .math-float-item--accent { color: rgba(14, 165, 233, 0.16); }
+    .math-float-item--pink { color: rgba(236, 72, 153, 0.12); }
+    @keyframes gentleMathFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
+      50% { transform: translate3d(0, -10px, 0) rotate(calc(var(--rot, 0deg) + 3deg)); }
+    }
+
+    #app { position: relative; z-index: 1; }
+
+    /* ---------- Surfaces ---------- */
+    .glass {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 1px 2px rgba(30, 27, 75, 0.05), 0 12px 32px -12px rgba(30, 27, 75, 0.18);
+    }
+    .hero {
+      background: linear-gradient(120deg, #4f46e5 0%, #6366f1 35%, #0ea5e9 100%);
+      box-shadow: 0 18px 40px -18px rgba(79, 70, 229, 0.65);
+    }
+    .hero-pattern {
+      background-image: radial-gradient(rgba(255,255,255,0.18) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #0ea5e9);
+      color: #fff;
+      box-shadow: 0 10px 20px -10px rgba(79, 70, 229, 0.7);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 14px 24px -10px rgba(79, 70, 229, 0.75); }
+    .btn-primary:active { transform: translateY(0) scale(0.99); }
+    .btn-primary:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+    .btn-cta {
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      color: #fff;
+      box-shadow: 0 14px 28px -12px rgba(236, 72, 153, 0.7);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn-cta:hover { filter: brightness(1.06); transform: translateY(-2px); }
+
+    /* ---------- Topic cards ---------- */
+    .topic-card {
+      position: relative;
+      border: 2px solid #e5e7eb;
+      background: #fff;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .topic-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 26px -16px var(--accent);
+    }
+    .topic-card.is-active {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, white), #fff);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent), 0 14px 26px -16px var(--accent);
+    }
+    .topic-icon {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 16px -8px var(--accent);
+    }
+    .topic-check {
+      background: var(--accent);
+      color: white;
+    }
+
+    .chip-toggle { transition: all .15s ease; }
+    .chip-toggle.is-active {
+      background: linear-gradient(135deg, #6366f1, #0ea5e9);
+      color: #fff; border-color: transparent;
+      box-shadow: 0 8px 16px -10px rgba(79, 70, 229, 0.8);
+    }
+
+    /* ---------- Practice ---------- */
+    .question-card { border-top: 6px solid var(--accent, #6366f1); }
+    .progress-track { background: rgba(99, 102, 241, 0.12); }
+    .progress-fill {
+      background: linear-gradient(90deg, #6366f1, #0ea5e9, #22c55e);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+
+    .mc-choice {
+      border: 2px solid #e5e7eb; background: #fff;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .mc-choice:hover:not(:disabled) {
+      transform: translateY(-2px); border-color: #818cf8;
+      box-shadow: 0 10px 20px -14px rgba(79, 70, 229, 0.9);
+    }
+    .mc-choice.is-correct { border-color: #22c55e; background: #f0fdf4; }
+    .mc-choice.is-wrong { border-color: #f43f5e; background: #fff1f2; }
+    .mc-letter {
+      background: #eef2ff; color: #4338ca;
+    }
+    .mc-choice.is-correct .mc-letter { background: #22c55e; color: #fff; }
+    .mc-choice.is-wrong .mc-letter { background: #f43f5e; color: #fff; }
+
+    .answer-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+    }
+
+    .stat-chip { transition: transform .2s ease; }
+    .streak-hot {
+      background: linear-gradient(135deg, #fb923c, #ef4444) !important;
+      color: #fff !important; border-color: transparent !important;
+      animation: pulse-hot 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse-hot { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    .timer-urgent {
+      background: #fee2e2 !important; color: #b91c1c !important; border-color: #fca5a5 !important;
+      animation: pulse-hot 0.9s ease-in-out infinite;
+    }
+
+    /* ---------- Animations ---------- */
+    .animate-fade-in { animation: fadeSlideIn .28s ease-out both; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-pop { animation: pop .35s cubic-bezier(.2, 1.6, .4, 1) both; }
+    @keyframes pop { 0% { transform: scale(.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .animate-shake { animation: shake .42s ease-in-out; }
+    @keyframes shake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+
+    .confetti-piece {
+      position: fixed; top: -12px; width: 10px; height: 14px; z-index: 60;
+      pointer-events: none; border-radius: 2px;
+      animation: confetti-fall var(--dur, 1.3s) cubic-bezier(.2,.6,.4,1) forwards;
+    }
+    @keyframes confetti-fall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--dx, 0px), 105vh, 0) rotate(var(--rot, 540deg)); opacity: .9; }
+    }
+
+    .ring-track { stroke: #e0e7ff; }
+    .ring-fill { transition: stroke-dashoffset 1s ease-out; }
+
+    kbd.key {
+      font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 700;
+      padding: 1px 5px; border-radius: 5px; border: 1px solid #c7d2fe;
+      background: #fff; color: #4338ca; box-shadow: 0 1px 0 #c7d2fe;
+    }
+
+    mjx-container[jax="CHTML"] { line-height: 1.15; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .math-float-item, .progress-fill, .streak-hot, .timer-urgent,
+      .animate-fade-in, .animate-pop, .animate-shake { animation: none !important; }
+      .confetti-piece { display: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900 antialiased selection:bg-indigo-200 selection:text-indigo-950">
+  <div class="math-backdrop" aria-hidden="true">
+    <span class="math-float-item math-float-item--accent text-4xl" style="top: 8%; left: 4%; --rot: -8deg; --float-dur: 15s;">π</span>
+    <span class="math-float-item text-3xl" style="top: 14%; left: 30%; --rot: 6deg; --float-dur: 18s; --float-delay: -3s;">f(x)</span>
+    <span class="math-float-item math-float-item--pink text-4xl" style="top: 10%; right: 22%; --rot: -5deg; --float-dur: 16s; --float-delay: -6s;">√</span>
+    <span class="math-float-item text-4xl" style="top: 28%; right: 4%; --rot: 9deg; --float-dur: 19s; --float-delay: -2s;">∑</span>
+    <span class="math-float-item math-float-item--accent text-4xl" style="top: 44%; left: 2%; --rot: -6deg; --float-dur: 17s; --float-delay: -8s;">∞</span>
+    <span class="math-float-item math-float-item--pink text-3xl" style="top: 55%; right: 3%; --rot: 5deg; --float-dur: 15s; --float-delay: -5s;">x²</span>
+    <span class="math-float-item math-float-item--accent text-2xl" style="bottom: 20%; left: 3%; --rot: 7deg; --float-dur: 18s; --float-delay: -4s;">y = mx + b</span>
+    <span class="math-float-item text-3xl" style="bottom: 9%; left: 28%; --rot: -7deg; --float-dur: 16s; --float-delay: -7s;">≤</span>
+    <span class="math-float-item math-float-item--pink text-3xl" style="bottom: 14%; right: 24%; --rot: 6deg; --float-dur: 17s; --float-delay: -1s;">aₙ</span>
+    <span class="math-float-item text-4xl" style="bottom: 5%; right: 6%; --rot: -9deg; --float-dur: 19s; --float-delay: -9s;">θ</span>
+  </div>
+
+  <div id="app" class="w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. BILINGUAL UI DICTIONARY & 12 CURRICULUM TOPICS
+         ===================================================================== */
+      const I18N = {
+        es: {
+          appTitle: "Práctica de Cálculo Mental",
+          appSubtitle: "Entrenamiento interactivo sin calculadora • Álgebra y Precálculo",
+          canvasBadge: "Listo para Canvas LMS",
+          langButton: "English",
+          langAria: "Cambiar idioma a inglés",
+          allTopicsTitle: "Todos los temas (Mixto)",
+          allTopicsDesc: "Práctica variada combinando los 12 temas del curso.",
+          topicsCountLabel: "12 temas disponibles",
+          selectTopicHeading: "1. Selecciona un tema o modo mixto",
+          selectTopicSub: "Elige un tema específico para enfocarte o selecciona Todos los temas para repaso general.",
+          configHeading: "2. Configura tu sesión",
+          numQuestionsLabel: "Número de preguntas",
+          questionsUnit: "preguntas",
+          timerModeLabel: "Modo de tiempo",
+          timerRelaxed: "Sin límite (Relajado)",
+          timerSession: "Cronómetro de sesión",
+          timerQuestion: "20s por pregunta",
+          startSessionBtn: "Comenzar práctica",
+          selectedTopicPrefix: "Tema seleccionado:",
+          questionProgress: "Pregunta {current} de {total}",
+          scoreLabel: "Puntos",
+          streakLabel: "Racha",
+          timeLabel: "Tiempo",
+          hintToggleShow: "Ver truco mental / pista",
+          hintToggleHide: "Ocultar pista",
+          hintLabel: "Estrategia de cálculo mental",
+          answerPlaceholder: "Escribe tu respuesta (ej. 12, -3/4, 2.5)",
+          inputHelpText: "Acepta enteros, fracciones (ej. 3/4) o decimales equivalentes cuando aplique. Presiona Enter para verificar.",
+          checkBtn: "Verificar respuesta",
+          nextBtn: "Siguiente pregunta",
+          finishBtn: "Ver resumen",
+          skipBtn: "Omitir",
+          quitBtn: "Cambiar tema",
+          correctFeedback: "¡Excelente! Respuesta correcta.",
+          incorrectFeedback: "Casi. La respuesta esperada es:",
+          skippedFeedback: "Pregunta omitida. Respuesta esperada:",
+          timeUpFeedback: "¡Se agotó el tiempo! Respuesta esperada:",
+          emptyAnswerMsg: "Por favor escribe una respuesta antes de verificar o usa Omitir.",
+          summaryTitle: "Resumen de sesión",
+          summarySubtitle: "Revisa tu desempeño y copia o descarga tu comprobante para Canvas.",
+          statAccuracy: "Precisión",
+          statCorrect: "Correctas",
+          statBestStreak: "Mejor racha",
+          statTotalTime: "Tiempo total",
+          reviewHeading: "Detalle de preguntas",
+          questionCol: "#",
+          topicCol: "Tema",
+          yourAnswerCol: "Tu respuesta",
+          expectedCol: "Respuesta",
+          statusCol: "Estado",
+          statusCorrect: "Correcta",
+          statusIncorrect: "Incorrecta",
+          statusSkipped: "Omitida",
+          statusTimeout: "Tiempo agotado",
+          noAnswerText: "—",
+          copySummaryBtn: "Copiar resumen",
+          copiedBtn: "¡Copiado al portapapeles!",
+          downloadSummaryBtn: "Descargar reporte (.txt)",
+          practiceAgainBtn: "Practicar de nuevo",
+          changeConfigBtn: "Elegir otro tema / ajustar",
+          summaryReportHeader: "REPORTE DE PRÁCTICA DE CÁLCULO MENTAL",
+          summaryDateLabel: "Fecha",
+          summaryModeLabel: "Configuración de sesión",
+          summaryScoreLabel: "Puntuación",
+          summaryAccuracyLabel: "Precisión",
+          summaryStreakLabel: "Mejor racha",
+          summaryDurationLabel: "Duración",
+          errorBoundaryTitle: "Se produjo un error inesperado en la aplicación.",
+          errorBoundaryReload: "Reiniciar módulo",
+          mcHint: "O selecciona una opción rápida:",
+          modeInput: "Respuesta directa",
+          modeMc: "Opción múltiple"
+        },
+        en: {
+          appTitle: "Mental Math Practice",
+          appSubtitle: "Interactive calculator-free training • Algebra & Precalculus",
+          canvasBadge: "Canvas LMS Ready",
+          langButton: "Español",
+          langAria: "Switch language to Spanish",
+          allTopicsTitle: "All Topics (Mixed)",
+          allTopicsDesc: "Varied practice blending all 12 course topics.",
+          topicsCountLabel: "12 topics available",
+          selectTopicHeading: "1. Select a Topic or Mixed Mode",
+          selectTopicSub: "Pick a focused topic or choose All Topics for comprehensive review.",
+          configHeading: "2. Configure Your Session",
+          numQuestionsLabel: "Number of questions",
+          questionsUnit: "questions",
+          timerModeLabel: "Timer mode",
+          timerRelaxed: "Relaxed (No timer)",
+          timerSession: "Session stopwatch",
+          timerQuestion: "20s per question",
+          startSessionBtn: "Start practice",
+          selectedTopicPrefix: "Selected topic:",
+          questionProgress: "Question {current} of {total}",
+          scoreLabel: "Score",
+          streakLabel: "Streak",
+          timeLabel: "Time",
+          hintToggleShow: "Show mental trick / hint",
+          hintToggleHide: "Hide hint",
+          hintLabel: "Mental math strategy",
+          answerPlaceholder: "Type your answer (e.g., 12, -3/4, 2.5)",
+          inputHelpText: "Accepts integers, fractions (e.g., 3/4), or equivalent decimals where applicable. Press Enter to check.",
+          checkBtn: "Check answer",
+          nextBtn: "Next question",
+          finishBtn: "View summary",
+          skipBtn: "Skip",
+          quitBtn: "Change topic",
+          correctFeedback: "Great job! That is correct.",
+          incorrectFeedback: "Not quite. Expected answer:",
+          skippedFeedback: "Question skipped. Expected answer:",
+          timeUpFeedback: "Time is up! Expected answer:",
+          emptyAnswerMsg: "Please enter an answer before checking, or click Skip.",
+          summaryTitle: "Session Summary",
+          summarySubtitle: "Review your performance and copy or download a summary for Canvas.",
+          statAccuracy: "Accuracy",
+          statCorrect: "Correct",
+          statBestStreak: "Best streak",
+          statTotalTime: "Total time",
+          reviewHeading: "Question Breakdown",
+          questionCol: "#",
+          topicCol: "Topic",
+          yourAnswerCol: "Your answer",
+          expectedCol: "Expected",
+          statusCol: "Status",
+          statusCorrect: "Correct",
+          statusIncorrect: "Incorrect",
+          statusSkipped: "Skipped",
+          statusTimeout: "Timed out",
+          noAnswerText: "—",
+          copySummaryBtn: "Copy summary",
+          copiedBtn: "Copied to clipboard!",
+          downloadSummaryBtn: "Download report (.txt)",
+          practiceAgainBtn: "Practice again",
+          changeConfigBtn: "Choose another topic / settings",
+          summaryReportHeader: "MENTAL MATH PRACTICE REPORT",
+          summaryDateLabel: "Date",
+          summaryModeLabel: "Session settings",
+          summaryScoreLabel: "Score",
+          summaryAccuracyLabel: "Accuracy",
+          summaryStreakLabel: "Best streak",
+          summaryDurationLabel: "Duration",
+          errorBoundaryTitle: "An unexpected error occurred in the practice module.",
+          errorBoundaryReload: "Reload module",
+          mcHint: "Or pick a quick choice:",
+          modeInput: "Direct answer",
+          modeMc: "Multiple choice"
+        }
+      };
+
+      const TOPICS = [
+        {
+          id: 1,
+          shortCode: "T1",
+          en: "Real Numbers",
+          es: "Números reales",
+          enDesc: "Order of operations, integers, fractions, absolute value, and rational arithmetic.",
+          esDesc: "Jerarquía de operaciones, enteros, fracciones, valor absoluto y aritmética racional."
+        },
+        {
+          id: 2,
+          shortCode: "T2",
+          en: "Exponents, Radicals and Scientific Notation",
+          es: "Exponentes, radicales y notación científica",
+          enDesc: "Exponent laws, simplifying square/cube roots, and multiplying/dividing scientific notation.",
+          esDesc: "Leyes de exponentes, simplificación de raíces y operaciones en notación científica."
+        },
+        {
+          id: 3,
+          shortCode: "T3",
+          en: "Algebraic Expressions and Factorisation",
+          es: "Expresiones algebraicas y factorización",
+          enDesc: "Combining like terms, special products, evaluating expressions, and factoring quadratics.",
+          esDesc: "Términos semejantes, productos notables, evaluación y factorización cuadrática."
+        },
+        {
+          id: 4,
+          shortCode: "T4",
+          en: "Ratios and Rational Expressions",
+          es: "Razones y expresiones racionales",
+          enDesc: "Unit rates, proportions, simplifying rational expressions, and multiplying/dividing ratios.",
+          esDesc: "Razones unitarias, proporciones, simplificación y multiplicación/división racional."
+        },
+        {
+          id: 5,
+          shortCode: "T5",
+          en: "Equations and Models",
+          es: "Ecuaciones y modelos",
+          enDesc: "Linear equations, literal formulas, proportional models, and word-problem equations.",
+          esDesc: "Ecuaciones lineales, fórmulas literales, modelos proporcionales y planteos."
+        },
+        {
+          id: 6,
+          shortCode: "T6",
+          en: "Systems of Equations",
+          es: "Sistemas de ecuaciones",
+          enDesc: "Solving 2×2 linear systems by elimination, substitution, or finding intersection values.",
+          esDesc: "Sistemas lineales 2×2 por eliminación, sustitución o valores de intersección."
+        },
+        {
+          id: 7,
+          shortCode: "T7",
+          en: "Inequalities",
+          es: "Desigualdades",
+          enDesc: "Linear inequalities, sign flips when dividing by negatives, and boundary values.",
+          esDesc: "Desigualdades lineales, cambio de sentido al dividir entre negativos y valores frontera."
+        },
+        {
+          id: 8,
+          shortCode: "T8",
+          en: "Introduction to Functions",
+          es: "Introducción a las funciones",
+          enDesc: "Function evaluation f(a), composite values f(g(a)), domain exclusions, and outputs.",
+          esDesc: "Evaluación de funciones f(a), composiciones f(g(a)), restricciones de dominio y salidas."
+        },
+        {
+          id: 9,
+          shortCode: "T9",
+          en: "Linear Functions",
+          es: "Funciones lineales",
+          enDesc: "Slope from two points, y-intercepts, slope-intercept values, and parallel/perpendicular slopes.",
+          esDesc: "Pendiente entre dos puntos, ordenada al origen, evaluación y pendientes paralelas/perpendiculares."
+        },
+        {
+          id: 10,
+          shortCode: "T10",
+          en: "Quadratic Functions",
+          es: "Funciones cuadráticas",
+          enDesc: "Vertex coordinates, axis of symmetry, vertex-form evaluation, and discriminant values.",
+          esDesc: "Coordenadas del vértice, eje de simetría, forma canónica y valor del discriminante."
+        },
+        {
+          id: 11,
+          shortCode: "T11",
+          en: "Polynomial Functions",
+          es: "Funciones polinomiales",
+          enDesc: "Degree, leading coefficient, end behavior, synthetic/direct evaluation, and zeros.",
+          esDesc: "Grado, coeficiente principal, comportamiento en los extremos, evaluación y ceros."
+        },
+        {
+          id: 12,
+          shortCode: "T12",
+          en: "Introduction to Sequences and Series",
+          es: "Introducción a las sucesiones y series",
+          enDesc: "nth term of arithmetic/geometric sequences, common difference/ratio, and partial sums.",
+          esDesc: "Término n-ésimo de sucesiones aritméticas/geométricas, diferencia/razón y sumas parciales."
+        }
+      ];
+
+      /* =====================================================================
+         2. MATH & ANSWER NORMALIZATION UTILITIES
+         ===================================================================== */
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function gcd(a, b) {
+        let x = Math.abs(Math.round(a));
+        let y = Math.abs(Math.round(b));
+        while (y !== 0) {
+          const t = y;
+          y = x % y;
+          x = t;
+        }
+        return x || 1;
+      }
+
+      /**
+       * Formats a rational number p/q in simplest form.
+       * If denominator is 1, returns integer string.
+       * Uses slash '/' for clean text/input compatibility.
+       */
+      function formatFraction(num, den = 1) {
+        if (den === 0) return String(num);
+        let n = Math.round(num);
+        let d = Math.round(den);
+        if (d < 0) {
+          n = -n;
+          d = -d;
+        }
+        if (n === 0) return "0";
+        const g = gcd(n, d);
+        n = n / g;
+        d = d / g;
+        return d === 1 ? String(n) : `${n}/${d}`;
+      }
+
+      /**
+       * Parses a numeric or simple fraction string like "-3/4", "2.5", " 14 "
+       * into a floating-point number for mathematical equivalence checking.
+       */
+      function parseNumericOrFraction(raw) {
+        if (typeof raw !== "string") return NaN;
+        let s = raw.trim().replace(/\s+/g, "");
+        if (!s) return NaN;
+        // Replace unicode minus or fraction slash if pasted
+        s = s.replace(/−/g, "-").replace(/⁄/g, "/");
+
+        if (/^[+-]?\d+(\.\d+)?$/.test(s)) {
+          return Number(s);
+        }
+
+        const fracMatch = s.match(/^([+-]?\d+)\/([+-]?\d+)$/);
+        if (fracMatch) {
+          const num = Number(fracMatch[1]);
+          const den = Number(fracMatch[2]);
+          if (den === 0) return NaN;
+          return num / den;
+        }
+
+        // Mixed number like 1_1/2 or 1 1/2 (if single space was kept earlier)
+        const mixedMatch = raw.trim().match(/^([+-]?\d+)\s+([+-]?\d+)\/(\d+)$/);
+        if (mixedMatch) {
+          const whole = Number(mixedMatch[1]);
+          const num = Number(mixedMatch[2]);
+          const den = Number(mixedMatch[3]);
+          if (den === 0) return NaN;
+          const sign = whole < 0 ? -1 : 1;
+          return whole + sign * (Math.abs(num) / den);
+        }
+
+        return NaN;
+      }
+
+      /**
+       * Normalizes symbolic/text expressions (e.g., "2x+5", "x - 3", "2(x+1)", "(2, -3)")
+       */
+      function normalizeSymbolic(str) {
+        return String(str || "")
+          .toLowerCase()
+          .trim()
+          .replace(/−/g, "-")
+          .replace(/\s+/g, "")
+          .replace(/×/g, "*")
+          .replace(/·/g, "*");
+      }
+
+      /**
+       * Evaluates whether user input matches any accepted answer.
+       */
+      function isAnswerCorrect(userInput, acceptedAnswers) {
+        const cleaned = String(userInput || "").trim();
+        if (!cleaned) return false;
+
+        const userVal = parseNumericOrFraction(cleaned);
+        const userNorm = normalizeSymbolic(cleaned);
+
+        for (const ans of acceptedAnswers) {
+          const ansStr = String(ans).trim();
+          const ansVal = parseNumericOrFraction(ansStr);
+
+          if (!Number.isNaN(userVal) && !Number.isNaN(ansVal)) {
+            if (Math.abs(userVal - ansVal) < 1e-6) {
+              return true;
+            }
+          }
+
+          if (userNorm === normalizeSymbolic(ansStr)) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      /**
+       * Builds 4 distinct multiple-choice options including the primary answer.
+       */
+      function buildMultipleChoice(primaryAnswer, distractors) {
+        const set = new Set([String(primaryAnswer)]);
+        const pool = [...distractors];
+        const fallbackPool = [
+          String(Number.isFinite(Number(primaryAnswer)) ? Number(primaryAnswer) + 1 : "0"),
+          String(Number.isFinite(Number(primaryAnswer)) ? Number(primaryAnswer) - 1 : "1"),
+          String(Number.isFinite(Number(primaryAnswer)) ? -Number(primaryAnswer) : "-1"),
+          "2", "-2", "3", "4", "5", "6", "8", "10", "12", "0"
+        ];
+
+        for (const item of [...pool, ...fallbackPool]) {
+          if (set.size >= 4) break;
+          const candidate = String(item).trim();
+          if (candidate && !set.has(candidate)) {
+            set.add(candidate);
+          }
+        }
+
+        const options = Array.from(set).slice(0, 4);
+        // Fisher-Yates shuffle
+        for (let i = options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [options[i], options[j]] = [options[j], options[i]];
+        }
+        return options;
+      }
+
+      function signedTerm(coeff, variable = "", includePlus = true) {
+        if (coeff === 0) return "";
+        const absVal = Math.abs(coeff);
+        const sign = coeff < 0 ? " - " : (includePlus ? " + " : "");
+        const coeffStr = variable && absVal === 1 ? "" : String(absVal);
+        return `${sign}${coeffStr}${variable}`;
+      }
+
+      function texSignedTerm(coeff, texVar = "", includePlus = true) {
+        if (coeff === 0) return "";
+        const absVal = Math.abs(coeff);
+        const sign = coeff < 0 ? " - " : (includePlus ? " + " : "");
+        const coeffStr = texVar && absVal === 1 ? "" : String(absVal);
+        return `${sign}${coeffStr}${texVar}`;
+      }
+
+      function texFrac(num, den = 1) {
+        if (den === 0) return `\\frac{${num}}{0}`;
+        let n = Math.round(num);
+        let d = Math.round(den);
+        if (d < 0) {
+          n = -n;
+          d = -d;
+        }
+        if (n === 0) return "0";
+        const g = gcd(n, d);
+        n = n / g;
+        d = d / g;
+        return d === 1 ? String(n) : `\\frac{${n}}{${d}}`;
+      }
+
+      function typesetMath(targetElements = null) {
+        try {
+          if (!window.MathJax || typeof window.MathJax.typesetPromise !== "function") {
+            return;
+          }
+          const targets = targetElements
+            ? (Array.isArray(targetElements) ? targetElements : [targetElements]).filter(Boolean)
+            : [document.getElementById("app")].filter(Boolean);
+
+          if (targets.length === 0) return;
+
+          if (typeof window.MathJax.typesetClear === "function") {
+            window.MathJax.typesetClear(targets);
+          }
+          window.MathJax.typesetPromise(targets).catch(() => {
+            // Ignore transient typeset race errors during fast re-renders
+          });
+        } catch (_err) {
+          // Safe fallback if MathJax is still loading
+        }
+      }
+
+      /* =====================================================================
+         3. DYNAMIC MENTAL MATH GENERATORS FOR ALL 12 TOPICS
+         ===================================================================== */
+      function generateProblemForTopic(topicId) {
+        switch (topicId) {
+          case 1:
+            return genTopic1RealNumbers();
+          case 2:
+            return genTopic2ExponentsRadicalsSci();
+          case 3:
+            return genTopic3AlgebraicFactorisation();
+          case 4:
+            return genTopic4RatiosRational();
+          case 5:
+            return genTopic5EquationsModels();
+          case 6:
+            return genTopic6SystemsOfEquations();
+          case 7:
+            return genTopic7Inequalities();
+          case 8:
+            return genTopic8IntroFunctions();
+          case 9:
+            return genTopic9LinearFunctions();
+          case 10:
+            return genTopic10QuadraticFunctions();
+          case 11:
+            return genTopic11PolynomialFunctions();
+          case 12:
+          default:
+            return genTopic12SequencesSeries();
+        }
+      }
+
+      // Topic 1: Real Numbers
+      function genTopic1RealNumbers() {
+        const variant = randInt(1, 4);
+        if (variant === 1) {
+          const a = randInt(3, 12);
+          const b = randInt(2, 8);
+          const c = randInt(2, 7);
+          const ans = a + b * c;
+          return {
+            topicId: 1,
+            promptEs: `Calcula: \\(${a} + ${b} \\times ${c}\\)`,
+            promptEn: `Evaluate: \\(${a} + ${b} \\times ${c}\\)`,
+            hintEs: `Multiplica primero \\(${b} \\times ${c} = ${b * c}\\) y luego suma \\(${a}\\).`,
+            hintEn: `Multiply first \\(${b} \\times ${c} = ${b * c}\\), then add \\(${a}\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [(a + b) * c, ans + b, ans - c])
+          };
+        }
+        if (variant === 2) {
+          const x = randInt(-14, -3);
+          const y = randInt(4, 15);
+          const ans = Math.abs(x) - y;
+          return {
+            topicId: 1,
+            promptEs: `Calcula: \\(|${x}| - ${y}\\)`,
+            promptEn: `Evaluate: \\(|${x}| - ${y}\\)`,
+            hintEs: `El valor absoluto de \\(${x}\\) es \\(${Math.abs(x)}\\). Luego resta \\(${y}\\).`,
+            hintEn: `The absolute value of \\(${x}\\) is \\(${Math.abs(x)}\\). Then subtract \\(${y}\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [x - y, Math.abs(x) + y, y - Math.abs(x)])
+          };
+        }
+        if (variant === 3) {
+          const den = pickRandom([4, 5, 6, 8, 10]);
+          const n1 = randInt(1, den - 1);
+          const n2 = randInt(1, den - 1);
+          const ansStr = formatFraction(n1 + n2, den);
+          const ansTexStr = texFrac(n1 + n2, den);
+          const d1Tex = texFrac(n1 + n2, den * 2);
+          const d2Tex = texFrac(Math.abs(n1 - n2), den);
+          const d3Tex = texFrac(n1 + n2 + 1, den);
+          return {
+            topicId: 1,
+            promptEs: `Suma y simplifica: \\(\\frac{${n1}}{${den}} + \\frac{${n2}}{${den}}\\)`,
+            promptEn: `Add and simplify: \\(\\frac{${n1}}{${den}} + \\frac{${n2}}{${den}}\\)`,
+            hintEs: `Conserva el denominador común \\(${den}\\), suma \\(${n1} + ${n2}\\) y simplifica si es posible.`,
+            hintEn: `Keep the common denominator \\(${den}\\), add \\(${n1} + ${n2}\\), and simplify if possible.`,
+            answer: ansStr,
+            answerTex: `\\(${ansTexStr}\\)`,
+            accepted: [ansStr, String((n1 + n2) / den)],
+            choices: buildMultipleChoice(ansStr, [
+              formatFraction(n1 + n2, den * 2),
+              formatFraction(Math.abs(n1 - n2), den),
+              formatFraction(n1 + n2 + 1, den)
+            ]),
+            choiceTexMap: {
+              [ansStr]: `\\(${ansTexStr}\\)`,
+              [formatFraction(n1 + n2, den * 2)]: `\\(${d1Tex}\\)`,
+              [formatFraction(Math.abs(n1 - n2), den)]: `\\(${d2Tex}\\)`,
+              [formatFraction(n1 + n2 + 1, den)]: `\\(${d3Tex}\\)`
+            }
+          };
+        }
+        const a = randInt(-9, -2);
+        const b = randInt(-8, -2);
+        const c = randInt(3, 12);
+        const ans = a * b - c;
+        return {
+          topicId: 1,
+          promptEs: `Calcula: \\((${a})(${b}) - ${c}\\)`,
+          promptEn: `Evaluate: \\((${a})(${b}) - ${c}\\)`,
+          hintEs: `El producto de dos negativos es positivo: \\((${a})(${b}) = ${a * b}\\). Después resta \\(${c}\\).`,
+          hintEn: `Two negatives multiply to a positive: \\((${a})(${b}) = ${a * b}\\). Then subtract \\(${c}\\).`,
+          answer: String(ans),
+          answerTex: `\\(${ans}\\)`,
+          accepted: [String(ans)],
+          choices: buildMultipleChoice(ans, [a * b + c, -(a * b) - c, a * b - c + 2])
+        };
+      }
+
+      // Topic 2: Exponents, Radicals and Scientific Notation
+      function genTopic2ExponentsRadicalsSci() {
+        const variant = randInt(1, 4);
+        if (variant === 1) {
+          const e1 = randInt(2, 6);
+          const e2 = randInt(2, 5);
+          const e3 = randInt(2, 4);
+          const ans = e1 + e2 - e3;
+          return {
+            topicId: 2,
+            promptEs: `En \\(\\frac{x^{${e1}} \\cdot x^{${e2}}}{x^{${e3}}} = x^k\\), ¿cuál es el valor de \\(k\\)?`,
+            promptEn: `In \\(\\frac{x^{${e1}} \\cdot x^{${e2}}}{x^{${e3}}} = x^k\\), what is the value of \\(k\\)?`,
+            hintEs: `Suma exponentes al multiplicar \\(${e1} + ${e2}\\) y resta el del denominador \\(- ${e3}\\).`,
+            hintEn: `Add exponents when multiplying \\(${e1} + ${e2}\\) and subtract the denominator exponent \\(- ${e3}\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [e1 + e2 + e3, e1 * e2 - e3, e1 + e2 - e3 + 2])
+          };
+        }
+        if (variant === 2) {
+          const root = randInt(3, 12);
+          const outside = randInt(2, 5);
+          const radicand = outside * outside * root;
+          const ansStr = `${outside}√${root}`;
+          const ansTex = `\\(${outside}\\sqrt{${root}}\\)`;
+          const d1 = `${outside * 2}√${root}`;
+          const d2 = `${outside}√${outside * root}`;
+          const d3 = `${root}√${outside}`;
+          return {
+            topicId: 2,
+            promptEs: `Simplifica la raíz: \\(\\sqrt{${radicand}}\\) (escribe como \\(a\\sqrt{b}\\))`,
+            promptEn: `Simplify the radical: \\(\\sqrt{${radicand}}\\) (write as \\(a\\sqrt{b}\\))`,
+            hintEs: `Observa que \\(${radicand} = ${outside * outside} \\times ${root}\\), y \\(\\sqrt{${outside * outside}} = ${outside}\\).`,
+            hintEn: `Notice \\(${radicand} = ${outside * outside} \\times ${root}\\), and \\(\\sqrt{${outside * outside}} = ${outside}\\).`,
+            answer: ansStr,
+            answerTex: ansTex,
+            accepted: [ansStr, `${outside}*sqrt(${root})`, `${outside}sqrt(${root})`],
+            choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
+            choiceTexMap: {
+              [ansStr]: ansTex,
+              [d1]: `\\(${outside * 2}\\sqrt{${root}}\\)`,
+              [d2]: `\\(${outside}\\sqrt{${outside * root}}\\)`,
+              [d3]: `\\(${root}\\sqrt{${outside}}\\)`
+            }
+          };
+        }
+        if (variant === 3) {
+          const p1 = randInt(2, 6);
+          const p2 = randInt(2, 5);
+          const expAns = p1 + p2;
+          const ansStr = `10^${expAns}`;
+          const ansTex = `\\(10^{${expAns}}\\)`;
+          const d1 = `10^${p1 + p2 - 1}`;
+          const d2 = `10^${p1 * p2}`;
+          const d3 = `10^${p1 + p2 + 1}`;
+          return {
+            topicId: 2,
+            promptEs: `Escribe como potencia de 10: \\((2 \\times 10^{${p1}})(5 \\times 10^{${p2}})\\)`,
+            promptEn: `Write as a power of 10: \\((2 \\times 10^{${p1}})(5 \\times 10^{${p2}})\\)`,
+            hintEs: `\\(2 \\times 5 = 10\\) (aporta una potencia extra de 10) y \\(10^{${p1}} \\cdot 10^{${p2}} = 10^{${p1 + p2}}\\).`,
+            hintEn: `\\(2 \\times 5 = 10\\) (gives one more factor of 10) and \\(10^{${p1}} \\cdot 10^{${p2}} = 10^{${p1 + p2}}\\).`,
+            answer: ansStr,
+            answerTex: ansTex,
+            accepted: [ansStr, `10**${expAns}`, `10^{${expAns}}`, String(expAns)],
+            choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
+            choiceTexMap: {
+              [ansStr]: ansTex,
+              [d1]: `\\(10^{${p1 + p2 - 1}}\\)`,
+              [d2]: `\\(10^{${p1 * p2}}\\)`,
+              [d3]: `\\(10^{${p1 + p2 + 1}}\\)`
+            }
+          };
+        }
+        const base = randInt(2, 5);
+        const negExp = randInt(2, 3);
+        const val = Math.pow(base, negExp);
+        const ansStr = `1/${val}`;
+        const ansTex = `\\(\\frac{1}{${val}}\\)`;
+        const d1 = `-${val}`;
+        const d2 = String(-1 / val);
+        const d3 = `1/${val * base}`;
+        return {
+          topicId: 2,
+          promptEs: `Evalúa como fracción: \\(${base}^{-${negExp}}\\)`,
+          promptEn: `Evaluate as a fraction: \\(${base}^{-${negExp}}\\)`,
+          hintEs: `Un exponente negativo indica recíproco: \\(a^{-n} = \\frac{1}{a^n}\\). Calcula \\(${base}^{${negExp}} = ${val}\\).`,
+          hintEn: `A negative exponent means reciprocal: \\(a^{-n} = \\frac{1}{a^n}\\). Compute \\(${base}^{${negExp}} = ${val}\\).`,
+          answer: ansStr,
+          answerTex: ansTex,
+          accepted: [ansStr, String(1 / val)],
+          choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
+          choiceTexMap: {
+            [ansStr]: ansTex,
+            [d1]: `\\(-${val}\\)`,
+            [d2]: `\\(-\\frac{1}{${val}}\\)`,
+            [d3]: `\\(\\frac{1}{${val * base}}\\)`
+          }
+        };
+      }
+
+      // Topic 3: Algebraic Expressions and Factorisation
+      function genTopic3AlgebraicFactorisation() {
+        const variant = randInt(1, 4);
+        if (variant === 1) {
+          const a = randInt(2, 7);
+          const b = randInt(1, 9);
+          const c = randInt(2, 6);
+          const d = randInt(1, 8);
+          const x = randInt(2, 5);
+          const coeffX = a + c;
+          const constTerm = b - d;
+          const ans = coeffX * x + constTerm;
+          const simplifiedTex = `${coeffX}x${texSignedTerm(constTerm, "")}`;
+          return {
+            topicId: 3,
+            promptEs: `Simplifica \\((${a}x + ${b}) + (${c}x - ${d})\\) y evalúa en \\(x = ${x}\\)`,
+            promptEn: `Simplify \\((${a}x + ${b}) + (${c}x - ${d})\\) and evaluate at \\(x = ${x}\\)`,
+            hintEs: `Combina términos semejantes primero: \\(${simplifiedTex}\\). Luego sustituye \\(x = ${x}\\).`,
+            hintEn: `Combine like terms first: \\(${simplifiedTex}\\). Then substitute \\(x = ${x}\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [coeffX * x - constTerm, a * x + b + c * x + d, ans + x])
+          };
+        }
+        if (variant === 2) {
+          const k = randInt(2, 8);
+          const x = randInt(5, 12);
+          const ans = x * x - k * k;
+          return {
+            topicId: 3,
+            promptEs: `Usa diferencia de cuadrados para calcular \\((x + ${k})(x - ${k})\\) cuando \\(x = ${x}\\)`,
+            promptEn: `Use difference of squares to evaluate \\((x + ${k})(x - ${k})\\) when \\(x = ${x}\\)`,
+            hintEs: `\\((x + ${k})(x - ${k}) = x^2 - ${k * k}\\). Calcula \\(${x * x} - ${k * k}\\).`,
+            hintEn: `\\((x + ${k})(x - ${k}) = x^2 - ${k * k}\\). Compute \\(${x * x} - ${k * k}\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [x * x + k * k, (x + k) * (x + k), ans + 2 * k])
+          };
+        }
+        if (variant === 3) {
+          const r1 = randInt(1, 6);
+          const r2 = randInt(2, 7);
+          const b = r1 + r2;
+          const c = r1 * r2;
+          const ansStr = `(x+${r1})(x+${r2})`;
+          const ansTex = `\\((x + ${r1})(x + ${r2})\\)`;
+          const d1 = `(x+${r1 + 1})(x+${Math.max(1, r2 - 1)})`;
+          const d2 = `(x-${r1})(x-${r2})`;
+          const d3 = `(x+${c})(x+1)`;
+          return {
+            topicId: 3,
+            promptEs: `Factoriza: \\(x^2 + ${b}x + ${c}\\)`,
+            promptEn: `Factor: \\(x^2 + ${b}x + ${c}\\)`,
+            hintEs: `Busca dos números que sumen \\(${b}\\) y multipliquen \\(${c}\\): son \\(${r1}\\) y \\(${r2}\\).`,
+            hintEn: `Find two numbers that add to \\(${b}\\) and multiply to \\(${c}\\): they are \\(${r1}\\) and \\(${r2}\\).`,
+            answer: ansStr,
+            answerTex: ansTex,
+            accepted: [ansStr, `(x+${r2})(x+${r1})`],
+            choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
+            choiceTexMap: {
+              [ansStr]: ansTex,
+              [d1]: `\\((x + ${r1 + 1})(x + ${Math.max(1, r2 - 1)})\\)`,
+              [d2]: `\\((x - ${r1})(x - ${r2})\\)`,
+              [d3]: `\\((x + ${c})(x + 1)\\)`
+            }
+          };
+        }
+        const a = randInt(2, 6);
+        const b = randInt(1, 5);
+        const ans = a * a + 2 * a * b + b * b;
+        return {
+          topicId: 3,
+          promptEs: `Desarrolla \\((${a} + ${b})^2\\) mentalmente`,
+          promptEn: `Expand \\((${a} + ${b})^2\\) mentally`,
+          hintEs: `Suma primero \\(${a} + ${b} = ${a + b}\\), y luego eleva al cuadrado.`,
+          hintEn: `Add first: \\(${a} + ${b} = ${a + b}\\), then square it.`,
+          answer: String(ans),
+          answerTex: `\\(${ans}\\)`,
+          accepted: [String(ans)],
+          choices: buildMultipleChoice(ans, [a * a + b * b, (a + b) * 2, ans + 10])
+        };
+      }
+
+      // Topic 4: Ratios and Rational Expressions
+      function genTopic4RatiosRational() {
+        const variant = randInt(1, 4);
+        if (variant === 1) {
+          const rate = randInt(3, 12);
+          const hours = randInt(2, 8);
+          const ans = rate * hours;
+          return {
+            topicId: 4,
+            promptEs: `Una razón constante es de \\(${rate}\\) unidades por hora. ¿Cuántas unidades se producen en \\(${hours}\\) horas?`,
+            promptEn: `A constant rate is \\(${rate}\\) units per hour. How many units are produced in \\(${hours}\\) hours?`,
+            hintEs: `Multiplica la tasa unitaria \\(${rate}\\) por el tiempo \\(${hours}\\).`,
+            hintEn: `Multiply the unit rate \\(${rate}\\) by the time \\(${hours}\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [rate + hours, ans + rate, Math.max(1, ans - rate)])
+          };
+        }
+        if (variant === 2) {
+          const b = randInt(2, 6);
+          const k = randInt(2, 7);
+          const a = randInt(1, b - 1);
+          const d = b * k;
+          const ans = a * k;
+          return {
+            topicId: 4,
+            promptEs: `Resuelve la proporción para \\(x\\): \\(\\frac{${a}}{${b}} = \\frac{x}{${d}}\\)`,
+            promptEn: `Solve the proportion for \\(x\\): \\(\\frac{${a}}{${b}} = \\frac{x}{${d}}\\)`,
+            hintEs: `El denominador pasó de \\(${b}\\) a \\(${d}\\) (multiplicado por \\(${k}\\)). Multiplica \\(${a}\\) por \\(${k}\\).`,
+            hintEn: `The denominator went from \\(${b}\\) to \\(${d}\\) (multiplied by \\(${k}\\)). Multiply \\(${a}\\) by \\(${k}\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [a * d, ans + k, b * k])
+          };
+        }
+        if (variant === 3) {
+          const g = randInt(2, 6);
+          const n = randInt(1, 5);
+          const d = randInt(2, 6);
+          const k = randInt(1, 7);
+          const numCoeff = n * g;
+          const denCoeff = d * g;
+          const ansStr = formatFraction(n, d);
+          const ansTexStr = texFrac(n, d);
+          const d1 = formatFraction(numCoeff, denCoeff + 1);
+          const d2 = formatFraction(d, n);
+          const d3 = String(k);
+          return {
+            topicId: 4,
+            promptEs: `Simplifica para \\(x \\neq -${k}\\): \\(\\frac{${numCoeff}(x + ${k})}{${denCoeff}(x + ${k})}\\)`,
+            promptEn: `Simplify for \\(x \\neq -${k}\\): \\(\\frac{${numCoeff}(x + ${k})}{${denCoeff}(x + ${k})}\\)`,
+            hintEs: `Cancela el factor común \\((x + ${k})\\) y simplifica \\(\\frac{${numCoeff}}{${denCoeff}}\\).`,
+            hintEn: `Cancel the common factor \\((x + ${k})\\) and simplify \\(\\frac{${numCoeff}}{${denCoeff}}\\).`,
+            answer: ansStr,
+            answerTex: `\\(${ansTexStr}\\)`,
+            accepted: [ansStr, String(n / d)],
+            choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
+            choiceTexMap: {
+              [ansStr]: `\\(${ansTexStr}\\)`,
+              [d1]: `\\(${texFrac(numCoeff, denCoeff + 1)}\\)`,
+              [d2]: `\\(${texFrac(d, n)}\\)`,
+              [d3]: `\\(${k}\\)`
+            }
+          };
+        }
+        const part = randInt(3, 15);
+        const totalParts = randInt(4, 10);
+        const ans = part * totalParts;
+        return {
+          topicId: 4,
+          promptEs: `Si \\(\\frac{1}{${totalParts}}\\) de una cantidad es \\(${part}\\), ¿cuál es la cantidad total?`,
+          promptEn: `If \\(\\frac{1}{${totalParts}}\\) of a quantity is \\(${part}\\), what is the total quantity?`,
+          hintEs: `Multiplica \\(${part}\\) por \\(${totalParts}\\).`,
+          hintEn: `Multiply \\(${part}\\) by \\(${totalParts}\\).`,
+          answer: String(ans),
+          answerTex: `\\(${ans}\\)`,
+          accepted: [String(ans)],
+          choices: buildMultipleChoice(ans, [part + totalParts, ans + part, Math.max(1, ans - totalParts)])
+        };
+      }
+
+      // Topic 5: Equations and Models
+      function genTopic5EquationsModels() {
+        const variant = randInt(1, 4);
+        if (variant === 1) {
+          const a = randInt(2, 8);
+          const x = randInt(-6, 12);
+          const b = randInt(-10, 14);
+          const c = a * x + b;
+          const bTex = texSignedTerm(b, "");
+          return {
+            topicId: 5,
+            promptEs: `Resuelve para \\(x\\): \\(${a}x${bTex} = ${c}\\)`,
+            promptEn: `Solve for \\(x\\): \\(${a}x${bTex} = ${c}\\)`,
+            hintEs: `Aísla \\(${a}x\\) realizando la operación inversa con \\(${b}\\), y luego divide entre \\(${a}\\).`,
+            hintEn: `Isolate \\(${a}x\\) using the inverse operation with \\(${b}\\), then divide by \\(${a}\\).`,
+            answer: String(x),
+            answerTex: `\\(${x}\\)`,
+            accepted: [String(x)],
+            choices: buildMultipleChoice(x, [x + 1, x - 1, -x])
+          };
+        }
+        if (variant === 2) {
+          const m = randInt(2, 6);
+          const b = randInt(2, 12);
+          const x = randInt(2, 9);
+          const y = m * x + b;
+          return {
+            topicId: 5,
+            promptEs: `En el modelo \\(C = ${m}n + ${b}\\), ¿qué valor de \\(n\\) da un costo \\(C = ${y}\\)?`,
+            promptEn: `In the model \\(C = ${m}n + ${b}\\), what value of \\(n\\) gives cost \\(C = ${y}\\)?`,
+            hintEs: `Resta \\(${b}\\) a \\(${y}\\) para obtener \\(${m}n = ${y - b}\\), luego divide entre \\(${m}\\).`,
+            hintEn: `Subtract \\(${b}\\) from \\(${y}\\) to get \\(${m}n = ${y - b}\\), then divide by \\(${m}\\).`,
+            answer: String(x),
+            answerTex: `\\(${x}\\)`,
+            accepted: [String(x)],
+            choices: buildMultipleChoice(x, [x + 2, Math.max(1, x - 2), y])
+          };
+        }
+        if (variant === 3) {
+          const base = randInt(3, 9);
+          const x = randInt(2, 8);
+          const rhs = base * (x + 2);
+          return {
+            topicId: 5,
+            promptEs: `Resuelve para \\(x\\): \\(${base}(x + 2) = ${rhs}\\)`,
+            promptEn: `Solve for \\(x\\): \\(${base}(x + 2) = ${rhs}\\)`,
+            hintEs: `Divide ambos lados entre \\(${base}\\): \\(x + 2 = ${x + 2}\\). Luego resta \\(2\\).`,
+            hintEn: `Divide both sides by \\(${base}\\): \\(x + 2 = ${x + 2}\\). Then subtract \\(2\\).`,
+            answer: String(x),
+            answerTex: `\\(${x}\\)`,
+            accepted: [String(x)],
+            choices: buildMultipleChoice(x, [x + 2, rhs - 2, x + 1])
+          };
+        }
+        const n = randInt(3, 15);
+        const sum = 3 * n + 3;
+        return {
+          topicId: 5,
+          promptEs: `La suma de tres enteros consecutivos es \\(${sum}\\). ¿Cuál es el menor de ellos?`,
+          promptEn: `The sum of three consecutive integers is \\(${sum}\\). What is the smallest integer?`,
+          hintEs: `El entero del medio es el promedio: \\(\\frac{${sum}}{3} = ${n + 1}\\). El menor es uno antes.`,
+          hintEn: `The middle integer is the average: \\(\\frac{${sum}}{3} = ${n + 1}\\). The smallest is one less.`,
+          answer: String(n),
+          answerTex: `\\(${n}\\)`,
+          accepted: [String(n)],
+          choices: buildMultipleChoice(n, [n + 1, n + 2, sum])
+        };
+      }
+
+      // Topic 6: Systems of Equations
+      function genTopic6SystemsOfEquations() {
+        const x = randInt(-5, 7);
+        const y = randInt(-5, 7);
+        const a1 = randInt(1, 3);
+        const b1 = randInt(1, 3);
+        const c1 = a1 * x + b1 * y;
+
+        const a2 = randInt(1, 3);
+        const b2 = -randInt(1, 3);
+        const c2 = a2 * x + b2 * y;
+
+        const askSum = randInt(1, 3);
+        const t1a = a1 === 1 ? "" : String(a1);
+        const t1b = b1 === 1 ? "" : String(b1);
+        const t2a = a2 === 1 ? "" : String(a2);
+        const t2b = Math.abs(b2) === 1 ? "" : String(Math.abs(b2));
+        const eq1 = `${t1a}x + ${t1b}y = ${c1}`;
+        const eq2 = `${t2a}x - ${t2b}y = ${c2}`;
+
+        if (askSum === 1) {
+          return {
+            topicId: 6,
+            promptEs: `Dado el sistema \\(${eq1}\\) y \\(${eq2}\\), halla \\(x\\).`,
+            promptEn: `Given the system \\(${eq1}\\) and \\(${eq2}\\), find \\(x\\).`,
+            hintEs: `Prueba valores o suma/combina las ecuaciones para eliminar una variable.`,
+            hintEn: `Test values or combine equations to eliminate one variable.`,
+            answer: String(x),
+            answerTex: `\\(${x}\\)`,
+            accepted: [String(x)],
+            choices: buildMultipleChoice(x, [y, x + y, -x])
+          };
+        }
+        if (askSum === 2) {
+          return {
+            topicId: 6,
+            promptEs: `Dado el sistema \\(${eq1}\\) y \\(${eq2}\\), halla \\(y\\).`,
+            promptEn: `Given the system \\(${eq1}\\) and \\(${eq2}\\), find \\(y\\).`,
+            hintEs: `Sustituye \\(x = ${x}\\) en la primera ecuación para despejar \\(y\\).`,
+            hintEn: `Substitute \\(x = ${x}\\) into the first equation to solve for \\(y\\).`,
+            answer: String(y),
+            answerTex: `\\(${y}\\)`,
+            accepted: [String(y)],
+            choices: buildMultipleChoice(y, [x, x + y, -y])
+          };
+        }
+        const sumAns = x + y;
+        return {
+          topicId: 6,
+          promptEs: `Si \\(${eq1}\\) y \\(${eq2}\\), ¿cuál es el valor de \\(x + y\\)?`,
+          promptEn: `If \\(${eq1}\\) and \\(${eq2}\\), what is the value of \\(x + y\\)?`,
+          hintEs: `Encuentra \\(x = ${x}\\) e \\(y = ${y}\\), y súmalos.`,
+          hintEn: `Find \\(x = ${x}\\) and \\(y = ${y}\\), then add them together.`,
+          answer: String(sumAns),
+          answerTex: `\\(${sumAns}\\)`,
+          accepted: [String(sumAns)],
+          choices: buildMultipleChoice(sumAns, [x - y, x * y, sumAns + 2])
+        };
+      }
+
+      // Topic 7: Inequalities
+      function genTopic7Inequalities() {
+        const variant = randInt(1, 3);
+        if (variant === 1) {
+          const a = -randInt(2, 6);
+          const boundary = randInt(-6, 8);
+          const b = randInt(1, 8);
+          const rhs = a * boundary + b;
+          const flips = a < 0;
+          const symbol = flips ? "≥" : "≤";
+          const texSym = flips ? "\\ge" : "\\le";
+          const ansStr = `x${symbol}${boundary}`;
+          const ansTex = `\\(x ${texSym} ${boundary}\\)`;
+          const d1 = `x≤${boundary}`;
+          const d2 = `x≥${-boundary}`;
+          const d3 = `x<${boundary}`;
+          return {
+            topicId: 7,
+            promptEs: `Resuelve: \\(${a}x + ${b} \\le ${rhs}\\) (escribe como \\(x \\ge k\\))`,
+            promptEn: `Solve: \\(${a}x + ${b} \\le ${rhs}\\) (write as \\(x \\ge k\\))`,
+            hintEs: `Resta \\(${b}\\) y divide entre \\(${a}\\). ¡Al dividir entre un número negativo se invierte el signo \\(\\le\\) a \\(\\ge\\)!`,
+            hintEn: `Subtract \\(${b}\\) and divide by \\(${a}\\). Dividing by a negative flips \\(\\le\\) to \\(\\ge\\)!`,
+            answer: ansStr,
+            answerTex: ansTex,
+            accepted: [ansStr, `x ${symbol} ${boundary}`, `x >= ${boundary}`, `x>=${boundary}`],
+            choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
+            choiceTexMap: {
+              [ansStr]: ansTex,
+              [d1]: `\\(x \\le ${boundary}\\)`,
+              [d2]: `\\(x \\ge ${-boundary}\\)`,
+              [d3]: `\\(x < ${boundary}\\)`
+            }
+          };
+        }
+        if (variant === 2) {
+          const a = randInt(2, 6);
+          const b = randInt(2, 10);
+          const boundary = randInt(1, 8);
+          const rhs = a * boundary - b;
+          const ansStr = `x>${boundary}`;
+          const ansTex = `\\(x > ${boundary}\\)`;
+          const d1 = `x<${boundary}`;
+          const d2 = `x≥${boundary}`;
+          const d3 = `x>${boundary + 1}`;
+          return {
+            topicId: 7,
+            promptEs: `Resuelve: \\(${a}x - ${b} > ${rhs}\\) (escribe como \\(x > k\\))`,
+            promptEn: `Solve: \\(${a}x - ${b} > ${rhs}\\) (write as \\(x > k\\))`,
+            hintEs: `Suma \\(${b}\\) a ambos lados (\\(${a}x > ${rhs + b}\\)) y divide entre \\(${a}\\).`,
+            hintEn: `Add \\(${b}\\) to both sides (\\(${a}x > ${rhs + b}\\)) and divide by \\(${a}\\).`,
+            answer: ansStr,
+            answerTex: ansTex,
+            accepted: [ansStr, `x > ${boundary}`],
+            choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
+            choiceTexMap: {
+              [ansStr]: ansTex,
+              [d1]: `\\(x < ${boundary}\\)`,
+              [d2]: `\\(x \\ge ${boundary}\\)`,
+              [d3]: `\\(x > ${boundary + 1}\\)`
+            }
+          };
+        }
+        const lo = randInt(1, 5);
+        const hi = lo + randInt(3, 6);
+        const testVal = randInt(lo + 1, hi - 1);
+        const outsideVal = hi + 2;
+        return {
+          topicId: 7,
+          promptEs: `¿Cuál de estos valores satisface \\(${lo} < x \\le ${hi}\\)?`,
+          promptEn: `Which value satisfies \\(${lo} < x \\le ${hi}\\)?`,
+          hintEs: `Busca un número estrictamente mayor que \\(${lo}\\) y menor o igual que \\(${hi}\\).`,
+          hintEn: `Look for a number strictly greater than \\(${lo}\\) and less than or equal to \\(${hi}\\).`,
+          answer: String(testVal),
+          answerTex: `\\(${testVal}\\)`,
+          accepted: [String(testVal)],
+          choices: buildMultipleChoice(testVal, [lo, outsideVal, lo - 1])
+        };
+      }
+
+      // Topic 8: Introduction to Functions
+      function genTopic8IntroFunctions() {
+        const variant = randInt(1, 3);
+        if (variant === 1) {
+          const m = randInt(2, 7);
+          const b = randInt(-8, 10);
+          const a = randInt(-3, 7);
+          const ans = m * a + b;
+          const bTex = texSignedTerm(b, "");
+          return {
+            topicId: 8,
+            promptEs: `Si \\(f(x) = ${m}x${bTex}\\), calcula \\(f(${a})\\).`,
+            promptEn: `If \\(f(x) = ${m}x${bTex}\\), find \\(f(${a})\\).`,
+            hintEs: `Sustituye \\(x\\) por \\(${a}\\): \\(${m}(${a})${bTex}\\).`,
+            hintEn: `Substitute \\(x\\) with \\(${a}\\): \\(${m}(${a})${bTex}\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [m * a - b, ans + m, ans - 2])
+          };
+        }
+        if (variant === 2) {
+          const c = randInt(1, 6);
+          const k = randInt(2, 4);
+          const a = randInt(1, 6);
+          const ans = k * (a + c);
+          return {
+            topicId: 8,
+            promptEs: `Si \\(g(x) = x + ${c}\\) y \\(f(x) = ${k}x\\), halla \\(f(g(${a}))\\).`,
+            promptEn: `If \\(g(x) = x + ${c}\\) and \\(f(x) = ${k}x\\), find \\(f(g(${a}))\\).`,
+            hintEs: `Primero calcula \\(g(${a}) = ${a + c}\\). Luego aplica \\(f\\) a ese resultado: \\(${k}(${a + c})\\).`,
+            hintEn: `First compute \\(g(${a}) = ${a + c}\\). Then apply \\(f\\) to that result: \\(${k}(${a + c})\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [k * a + c, a + c, ans + k])
+          };
+        }
+        const excl = randInt(2, 12);
+        return {
+          topicId: 8,
+          promptEs: `¿Para qué valor de \\(x\\) está excluido del dominio de \\(f(x) = \\frac{5}{x - ${excl}}\\)?`,
+          promptEn: `For what value of \\(x\\) is it excluded from the domain of \\(f(x) = \\frac{5}{x - ${excl}}\\)?`,
+          hintEs: `El denominador no puede ser cero: \\(x - ${excl} = 0\\).`,
+          hintEn: `The denominator cannot be zero: \\(x - ${excl} = 0\\).`,
+          answer: String(excl),
+          answerTex: `\\(${excl}\\)`,
+          accepted: [String(excl)],
+          choices: buildMultipleChoice(excl, [-excl, 0, excl + 5])
+        };
+      }
+
+      // Topic 9: Linear Functions
+      function genTopic9LinearFunctions() {
+        const variant = randInt(1, 3);
+        if (variant === 1) {
+          const x1 = randInt(-4, 4);
+          const x2 = x1 + randInt(2, 5);
+          const m = randInt(-4, 5);
+          const y1 = randInt(-6, 6);
+          const y2 = y1 + m * (x2 - x1);
+          return {
+            topicId: 9,
+            promptEs: `Halla la pendiente \\(m\\) de la recta que pasa por \\((${x1}, ${y1})\\) y \\((${x2}, ${y2})\\).`,
+            promptEn: `Find the slope \\(m\\) of the line through \\((${x1}, ${y1})\\) and \\((${x2}, ${y2})\\).`,
+            hintEs: `Usa \\(m = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{${y2} - (${y1})}{${x2} - (${x1})}\\).`,
+            hintEn: `Use \\(m = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{${y2} - (${y1})}{${x2} - (${x1})}\\).`,
+            answer: String(m),
+            answerTex: `\\(${m}\\)`,
+            accepted: [String(m)],
+            choices: buildMultipleChoice(m, [-m, m + 1, m - 1])
+          };
+        }
+        if (variant === 2) {
+          const m = randInt(2, 8);
+          const b = randInt(1, 10);
+          return {
+            topicId: 9,
+            promptEs: `¿Cuál es la pendiente de una recta paralela a \\(y = ${m}x + ${b}\\)?`,
+            promptEn: `What is the slope of a line parallel to \\(y = ${m}x + ${b}\\)?`,
+            hintEs: `Las rectas paralelas tienen la misma pendiente.`,
+            hintEn: `Parallel lines have the exact same slope.`,
+            answer: String(m),
+            answerTex: `\\(${m}\\)`,
+            accepted: [String(m)],
+            choices: buildMultipleChoice(m, [b, -m, m + 2])
+          };
+        }
+        const m = randInt(2, 6);
+        const b = randInt(-5, 8);
+        const x = randInt(1, 6);
+        const y = m * x + b;
+        const bTex = texSignedTerm(b, "");
+        return {
+          topicId: 9,
+          promptEs: `Para la función lineal \\(f(x) = ${m}x${bTex}\\), halla \\(f(${x})\\).`,
+          promptEn: `For the linear function \\(f(x) = ${m}x${bTex}\\), find \\(f(${x})\\).`,
+          hintEs: `Multiplica \\(${m}\\) por \\(${x}\\) y luego suma \\(${b}\\).`,
+          hintEn: `Multiply \\(${m}\\) by \\(${x}\\) and then add \\(${b}\\).`,
+          answer: String(y),
+          answerTex: `\\(${y}\\)`,
+          accepted: [String(y)],
+          choices: buildMultipleChoice(y, [m + b, y + m, y - 1])
+        };
+      }
+
+      // Topic 10: Quadratic Functions
+      function genTopic10QuadraticFunctions() {
+        const variant = randInt(1, 3);
+        if (variant === 1) {
+          const a = pickRandom([1, 2, -1, -2]);
+          const h = randInt(-6, 7);
+          const k = randInt(-8, 9);
+          const insideTex = h >= 0 ? `x - ${h}` : `x + ${Math.abs(h)}`;
+          const kTex = texSignedTerm(k, "");
+          const aTex = a === 1 ? "" : a === -1 ? "-" : String(a);
+          return {
+            topicId: 10,
+            promptEs: `Halla el valor \\(h\\) del eje de simetría (\\(x = h\\)) de \\(f(x) = ${aTex}(${insideTex})^2${kTex}\\).`,
+            promptEn: `Find the axis of symmetry value \\(h\\) (\\(x = h\\)) for \\(f(x) = ${aTex}(${insideTex})^2${kTex}\\).`,
+            hintEs: `En la forma \\(a(x - h)^2 + k\\), el vértice es \\((h, k)\\). Observa el signo dentro del paréntesis.`,
+            hintEn: `In vertex form \\(a(x - h)^2 + k\\), the vertex is \\((h, k)\\). Watch the sign inside the parentheses.`,
+            answer: String(h),
+            answerTex: `\\(${h}\\)`,
+            accepted: [String(h), `x=${h}`, `x = ${h}`],
+            choices: buildMultipleChoice(h, [-h, k, -k])
+          };
+        }
+        if (variant === 2) {
+          const n = randInt(2, 8);
+          const c = randInt(-10, 12);
+          const ans = n * n + c;
+          const cTex = texSignedTerm(c, "");
+          return {
+            topicId: 10,
+            promptEs: `Si \\(f(x) = x^2${cTex}\\), calcula \\(f(${n})\\).`,
+            promptEn: `If \\(f(x) = x^2${cTex}\\), compute \\(f(${n})\\).`,
+            hintEs: `Calcula \\(${n}^2 = ${n * n}\\) y luego \\(${c >= 0 ? "suma " + c : "resta " + Math.abs(c)}\\).`,
+            hintEn: `Compute \\(${n}^2 = ${n * n}\\) and then \\(${c >= 0 ? "add " + c : "subtract " + Math.abs(c)}\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [2 * n + c, n * n - c, ans + 4])
+          };
+        }
+        const b = randInt(2, 6);
+        const a = 1;
+        const c = randInt(-3, 3);
+        const disc = b * b - 4 * a * c;
+        const cTex = texSignedTerm(c, "");
+        return {
+          topicId: 10,
+          promptEs: `Calcula el discriminante \\(b^2 - 4ac\\) de \\(x^2 + ${b}x${cTex} = 0\\).`,
+          promptEn: `Compute the discriminant \\(b^2 - 4ac\\) of \\(x^2 + ${b}x${cTex} = 0\\).`,
+          hintEs: `Aquí \\(a = 1\\), \\(b = ${b}\\), \\(c = ${c}\\). Haz \\((${b})^2 - 4(1)(${c})\\).`,
+          hintEn: `Here \\(a = 1\\), \\(b = ${b}\\), \\(c = ${c}\\). Compute \\((${b})^2 - 4(1)(${c})\\).`,
+          answer: String(disc),
+          answerTex: `\\(${disc}\\)`,
+          accepted: [String(disc)],
+          choices: buildMultipleChoice(disc, [b * b + 4 * a * c, b - 4 * c, disc + 4])
+        };
+      }
+
+      // Topic 11: Polynomial Functions
+      function genTopic11PolynomialFunctions() {
+        const variant = randInt(1, 3);
+        if (variant === 1) {
+          const deg = randInt(3, 6);
+          const lead = randInt(-7, 9);
+          const c2 = randInt(1, 6);
+          const c0 = randInt(1, 10);
+          return {
+            topicId: 11,
+            promptEs: `¿Cuál es el grado del polinomio \\(P(x) = ${lead}x^{${deg}} + ${c2}x^2 - ${c0}\\)?`,
+            promptEn: `What is the degree of the polynomial \\(P(x) = ${lead}x^{${deg}} + ${c2}x^2 - ${c0}\\)?`,
+            hintEs: `El grado de un polinomio es el mayor exponente de \\(x\\) con coeficiente distinto de cero.`,
+            hintEn: `The degree of a polynomial is the highest power of \\(x\\) with a non-zero coefficient.`,
+            answer: String(deg),
+            answerTex: `\\(${deg}\\)`,
+            accepted: [String(deg)],
+            choices: buildMultipleChoice(deg, [2, lead, deg + 1])
+          };
+        }
+        if (variant === 2) {
+          const a3 = randInt(1, 5);
+          const a2 = randInt(-4, 6);
+          const a1 = randInt(1, 7);
+          const a0 = randInt(-5, 8);
+          const ans = a3 + a2 + a1 + a0;
+          const pTex = `${a3}x^3${texSignedTerm(a2, "x^2")}${texSignedTerm(a1, "x")}${texSignedTerm(a0, "")}`;
+          return {
+            topicId: 11,
+            promptEs: `Calcula \\(P(1)\\) para \\(P(x) = ${pTex}\\).`,
+            promptEn: `Find \\(P(1)\\) for \\(P(x) = ${pTex}\\).`,
+            hintEs: `Cuando \\(x = 1\\), cada potencia de \\(x\\) vale \\(1\\); basta con sumar los coeficientes y el término constante.`,
+            hintEn: `When \\(x = 1\\), every power of \\(x\\) equals \\(1\\); just add the coefficients and constant term.`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [a0, a3 + a0, ans + 2])
+          };
+        }
+        const r = randInt(-7, 8);
+        const k = randInt(2, 5);
+        const signTex = r >= 0 ? `x - ${r}` : `x + ${Math.abs(r)}`;
+        return {
+          topicId: 11,
+          promptEs: `¿Cuál es un cero real de \\(P(x) = (x + 2)(${signTex})^{${k}}\\)?`,
+          promptEn: `What is a real zero of \\(P(x) = (x + 2)(${signTex})^{${k}}\\)?`,
+          hintEs: `Iguala el factor \\((${signTex})\\) a cero para hallar una raíz de \\(P(x)\\).`,
+          hintEn: `Set the factor \\((${signTex})\\) equal to zero to find a root of \\(P(x)\\).`,
+          answer: String(r),
+          answerTex: `\\(${r}\\)`,
+          accepted: [String(r)],
+          choices: buildMultipleChoice(r, [-r, -2, 2])
+        };
+      }
+
+      // Topic 12: Introduction to Sequences and Series
+      function genTopic12SequencesSeries() {
+        const variant = randInt(1, 3);
+        if (variant === 1) {
+          const a1 = randInt(2, 12);
+          const d = randInt(2, 7);
+          const n = randInt(4, 9);
+          const ans = a1 + (n - 1) * d;
+          return {
+            topicId: 12,
+            promptEs: `En una sucesión aritmética con \\(a_1 = ${a1}\\) y diferencia \\(d = ${d}\\), halla \\(a_{${n}}\\).`,
+            promptEn: `In an arithmetic sequence with \\(a_1 = ${a1}\\) and common difference \\(d = ${d}\\), find \\(a_{${n}}\\).`,
+            hintEs: `Usa \\(a_n = a_1 + (n - 1)d = ${a1} + ${n - 1} \\times ${d}\\).`,
+            hintEn: `Use \\(a_n = a_1 + (n - 1)d = ${a1} + ${n - 1} \\times ${d}\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [a1 + n * d, a1 * n + d, ans - d])
+          };
+        }
+        if (variant === 2) {
+          const a1 = randInt(1, 4);
+          const r = pickRandom([2, 3]);
+          const n = randInt(3, 5);
+          const ans = a1 * Math.pow(r, n - 1);
+          return {
+            topicId: 12,
+            promptEs: `En una sucesión geométrica con \\(a_1 = ${a1}\\) y razón \\(r = ${r}\\), halla \\(a_{${n}}\\).`,
+            promptEn: `In a geometric sequence with \\(a_1 = ${a1}\\) and common ratio \\(r = ${r}\\), find \\(a_{${n}}\\).`,
+            hintEs: `Usa \\(a_n = a_1 \\cdot r^{n-1} = ${a1} \\cdot ${r}^{${n - 1}}\\).`,
+            hintEn: `Use \\(a_n = a_1 \\cdot r^{n-1} = ${a1} \\cdot ${r}^{${n - 1}}\\).`,
+            answer: String(ans),
+            answerTex: `\\(${ans}\\)`,
+            accepted: [String(ans)],
+            choices: buildMultipleChoice(ans, [a1 * Math.pow(r, n), a1 + (n - 1) * r, ans / r])
+          };
+        }
+        const a1 = randInt(2, 8);
+        const d = randInt(2, 5);
+        const terms = [a1, a1 + d, a1 + 2 * d, a1 + 3 * d];
+        const sum4 = terms.reduce((acc, v) => acc + v, 0);
+        return {
+          topicId: 12,
+          promptEs: `Calcula la suma de los primeros \\(4\\) términos de la sucesión: \\(${terms.join(", ")}, \\dots\\)`,
+          promptEn: `Find the sum of the first \\(4\\) terms of the sequence: \\(${terms.join(", ")}, \\dots\\)`,
+          hintEs: `Suma los cuatro primeros términos: \\(${terms.join(" + ")}\\).`,
+          hintEn: `Add the first four terms: \\(${terms.join(" + ")}\\).`,
+          answer: String(sum4),
+          answerTex: `\\(${sum4}\\)`,
+          accepted: [String(sum4)],
+          choices: buildMultipleChoice(sum4, [terms[3], sum4 + d, sum4 - d])
+        };
+      }
+
+      /* =====================================================================
+         4. APPLICATION STATE & TIMER MANAGEMENT
+         ===================================================================== */
+      const state = {
+        lang: "es", // "es" | "en"
+        screen: "setup", // "setup" | "practice" | "summary"
+        selectedTopic: "all", // "all" or numeric topic id (1..12)
+        numQuestions: 10, // 5 | 10 | 15
+        timerMode: "relaxed", // "relaxed" | "session" | "question"
+        answerMode: "input", // "input" | "mc"
+
+        // Active session state
+        questions: [],
+        currentIndex: 0,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        elapsedSeconds: 0,
+        questionSecondsLeft: 20,
+        currentInput: "",
+        showHint: false,
+        feedback: null, // null | { status: 'correct'|'incorrect'|'skipped'|'timeout', expected: string, message: string }
+        history: [], // array of attempt records
+        copiedSummary: false,
+        fatalError: null
+      };
+
+      let timerInterval = null;
+
+      function clearTimers() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimers() {
+        clearTimers();
+        if (state.screen !== "practice" || state.feedback !== null) return;
+
+        if (state.timerMode === "session") {
+          timerInterval = setInterval(() => {
+            state.elapsedSeconds += 1;
+            updateTimerDisplayOnly();
+          }, 1000);
+        } else if (state.timerMode === "question") {
+          timerInterval = setInterval(() => {
+            state.elapsedSeconds += 1;
+            state.questionSecondsLeft -= 1;
+            if (state.questionSecondsLeft <= 0) {
+              state.questionSecondsLeft = 0;
+              handleTimeUp();
+            } else {
+              updateTimerDisplayOnly();
+            }
+          }, 1000);
+        }
+      }
+
+      function updateTimerDisplayOnly() {
+        const el = document.getElementById("live-timer-value");
+        if (!el) return;
+        if (state.timerMode === "question") {
+          el.textContent = `${state.questionSecondsLeft}s`;
+        } else {
+          el.textContent = formatDuration(state.elapsedSeconds);
+        }
+      }
+
+      function formatDuration(sec) {
+        const mins = Math.floor(sec / 60);
+        const rem = sec % 60;
+        return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      }
+
+      function t(key, vars = {}) {
+        const dict = I18N[state.lang] || I18N.es;
+        let str = dict[key] || key;
+        for (const [k, v] of Object.entries(vars)) {
+          str = str.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
+        }
+        return str;
+      }
+
+      function getTopicName(topicId) {
+        if (topicId === "all") return t("allTopicsTitle");
+        const found = TOPICS.find((item) => item.id === Number(topicId));
+        if (!found) return t("allTopicsTitle");
+        return state.lang === "es" ? found.es : found.en;
+      }
+
+      /* =====================================================================
+         5. SESSION LIFECYCLE HANDLERS
+         ===================================================================== */
+      function buildSessionQuestions() {
+        const list = [];
+        for (let i = 0; i < state.numQuestions; i++) {
+          const chosenTopicId =
+            state.selectedTopic === "all"
+              ? TOPICS[i % TOPICS.length].id // ensures broad coverage, shuffled below
+              : Number(state.selectedTopic);
+          const problem = generateProblemForTopic(chosenTopicId);
+          list.push(problem);
+        }
+        if (state.selectedTopic === "all") {
+          for (let i = list.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [list[i], list[j]] = [list[j], list[i]];
+          }
+        }
+        return list;
+      }
+
+      function startSession() {
+        try {
+          clearTimers();
+          state.questions = buildSessionQuestions();
+          state.currentIndex = 0;
+          state.score = 0;
+          state.streak = 0;
+          state.bestStreak = 0;
+          state.elapsedSeconds = 0;
+          state.questionSecondsLeft = 20;
+          state.currentInput = "";
+          state.showHint = false;
+          state.feedback = null;
+          state.history = [];
+          state.copiedSummary = false;
+          state.screen = "practice";
+          render();
+          startTimers();
+          focusInputBox();
+        } catch (err) {
+          state.fatalError = err && err.message ? err.message : String(err);
+          render();
+        }
+      }
+
+      function focusInputBox() {
+        requestAnimationFrame(() => {
+          const input = document.getElementById("answer-input");
+          if (input && state.feedback === null && state.answerMode === "input") {
+            input.focus();
+          }
+        });
+      }
+
+      function recordAttempt(status, userAnswerText) {
+        const q = state.questions[state.currentIndex];
+        const topicObj = TOPICS.find((item) => item.id === q.topicId);
+        const topicLabel = topicObj
+          ? (state.lang === "es" ? topicObj.es : topicObj.en)
+          : getTopicName(q.topicId);
+
+        const isRight = status === "correct";
+        if (isRight) {
+          state.score += 10 + Math.min(state.streak * 2, 10);
+          state.streak += 1;
+          if (state.streak > state.bestStreak) {
+            state.bestStreak = state.streak;
+          }
+        } else {
+          state.streak = 0;
+        }
+
+        state.history.push({
+          number: state.currentIndex + 1,
+          topicId: q.topicId,
+          topic: topicLabel,
+          promptEs: q.promptEs,
+          promptEn: q.promptEn,
+          userAnswer: userAnswerText || t("noAnswerText"),
+          expected: q.answer,
+          expectedTex: q.answerTex || `\\(${q.answer}\\)`,
+          status
+        });
+      }
+
+      function formatExpectedForFeedback(q) {
+        return q.answerTex || `\\(${q.answer}\\)`;
+      }
+
+      function submitAnswer(overrideValue = null) {
+        if (state.feedback !== null && state.feedback.status !== "warning") return;
+        const q = state.questions[state.currentIndex];
+        const rawVal = overrideValue !== null ? overrideValue : state.currentInput;
+        const trimmed = String(rawVal || "").trim();
+
+        if (!trimmed) {
+          state.feedback = {
+            status: "warning",
+            expected: q.answer,
+            expectedTex: formatExpectedForFeedback(q),
+            message: t("emptyAnswerMsg")
+          };
+          render();
+          focusInputBox();
+          return;
+        }
+
+        clearTimers();
+        const correct = isAnswerCorrect(trimmed, q.accepted);
+        if (correct) {
+          recordAttempt("correct", trimmed);
+          state.feedback = {
+            status: "correct",
+            expected: q.answer,
+            expectedTex: formatExpectedForFeedback(q),
+            message: t("correctFeedback")
+          };
+        } else {
+          recordAttempt("incorrect", trimmed);
+          state.feedback = {
+            status: "incorrect",
+            expected: q.answer,
+            expectedTex: formatExpectedForFeedback(q),
+            message: `${t("incorrectFeedback")} ${formatExpectedForFeedback(q)}`
+          };
+        }
+        render();
+      }
+
+      function skipQuestion() {
+        if (state.feedback !== null && state.feedback.status !== "warning") return;
+        clearTimers();
+        const q = state.questions[state.currentIndex];
+        const currentText = state.currentInput.trim();
+        recordAttempt("skipped", currentText || t("noAnswerText"));
+        state.feedback = {
+          status: "skipped",
+          expected: q.answer,
+          expectedTex: formatExpectedForFeedback(q),
+          message: `${t("skippedFeedback")} ${formatExpectedForFeedback(q)}`
+        };
+        render();
+      }
+
+      function handleTimeUp() {
+        if (state.feedback !== null && state.feedback.status !== "warning") return;
+        clearTimers();
+        const q = state.questions[state.currentIndex];
+        const currentText = state.currentInput.trim();
+        recordAttempt("timeout", currentText || t("noAnswerText"));
+        state.feedback = {
+          status: "timeout",
+          expected: q.answer,
+          expectedTex: formatExpectedForFeedback(q),
+          message: `${t("timeUpFeedback")} ${formatExpectedForFeedback(q)}`
+        };
+        render();
+      }
+
+      function nextQuestion() {
+        if (state.currentIndex + 1 < state.questions.length) {
+          state.currentIndex += 1;
+          state.currentInput = "";
+          state.showHint = false;
+          state.feedback = null;
+          state.questionSecondsLeft = 20;
+          render();
+          startTimers();
+          focusInputBox();
+        } else {
+          clearTimers();
+          state.screen = "summary";
+          render();
+        }
+      }
+
+      function returnToSetup() {
+        clearTimers();
+        state.screen = "setup";
+        state.feedback = null;
+        state.showHint = false;
+        render();
+      }
+
+      function toggleLanguage() {
+        state.lang = state.lang === "es" ? "en" : "es";
+        document.documentElement.lang = state.lang;
+
+        // If currently showing feedback, refresh feedback text in the new language
+        if (state.feedback && state.feedback.status !== "warning") {
+          const st = state.feedback.status;
+          const exp = state.feedback.expectedTex || `\\(${state.feedback.expected}\\)`;
+          if (st === "correct") {
+            state.feedback.message = t("correctFeedback");
+          } else if (st === "incorrect") {
+            state.feedback.message = `${t("incorrectFeedback")} ${exp}`;
+          } else if (st === "skipped") {
+            state.feedback.message = `${t("skippedFeedback")} ${exp}`;
+          } else if (st === "timeout") {
+            state.feedback.message = `${t("timeUpFeedback")} ${exp}`;
+          }
+        } else if (state.feedback && state.feedback.status === "warning") {
+          state.feedback.message = t("emptyAnswerMsg");
+        }
+
+        render();
+      }
+
+      /* =====================================================================
+         6. SUMMARY EXPORT (CLIPBOARD & DOWNLOADABLE TXT FOR CANVAS)
+         ===================================================================== */
+      function buildSummaryPlainText() {
+        const total = state.history.length || 1;
+        const correctCount = state.history.filter((h) => h.status === "correct").length;
+        const accuracy = Math.round((correctCount / total) * 100);
+        const nowStr = new Date().toLocaleString(state.lang === "es" ? "es-MX" : "en-US");
+        const modeLabel =
+          state.timerMode === "relaxed"
+            ? t("timerRelaxed")
+            : state.timerMode === "session"
+            ? t("timerSession")
+            : t("timerQuestion");
+
+        const lines = [
+          `====================================================`,
+          `${t("summaryReportHeader")}`,
+          `====================================================`,
+          `${t("summaryDateLabel")}: ${nowStr}`,
+          `${t("selectedTopicPrefix")} ${getTopicName(state.selectedTopic)}`,
+          `${t("summaryModeLabel")}: ${modeLabel} (${state.questions.length} ${t("questionsUnit")})`,
+          `${t("summaryScoreLabel")}: ${state.score}`,
+          `${t("summaryAccuracyLabel")}: ${accuracy}% (${correctCount}/${state.questions.length})`,
+          `${t("summaryStreakLabel")}: ${state.bestStreak}`,
+          `${t("summaryDurationLabel")}: ${formatDuration(state.elapsedSeconds)}`,
+          `----------------------------------------------------`,
+          `${t("reviewHeading").toUpperCase()}:`,
+          ``
+        ];
+
+        for (const item of state.history) {
+          const statusText =
+            item.status === "correct"
+              ? t("statusCorrect")
+              : item.status === "incorrect"
+              ? t("statusIncorrect")
+              : item.status === "timeout"
+              ? t("statusTimeout")
+              : t("statusSkipped");
+          lines.push(
+            `#${item.number} [${item.topic}] — ${statusText} | ${t("yourAnswerCol")}: ${item.userAnswer} | ${t("expectedCol")}: ${item.expected}`
+          );
+        }
+
+        return lines.join("\n");
+      }
+
+      function copySummaryToClipboard() {
+        const text = buildSummaryPlainText();
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "absolute";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          state.copiedSummary = true;
+          render();
+          setTimeout(() => {
+            state.copiedSummary = false;
+            render();
+          }, 2500);
+        } catch (_e) {
+          state.copiedSummary = false;
+        } finally {
+          document.body.removeChild(temp);
+        }
+      }
+
+      function downloadSummaryReport() {
+        const text = buildSummaryPlainText();
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `mental-math-summary-${state.lang}.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+
+      /* =====================================================================
+         7. VISUAL THEME: EXTRA STRINGS, TOPIC COLOURS & ICONS
+         ===================================================================== */
+      Object.assign(I18N.es, {
+        appTitle: "Cálculo Mental",
+        appSubtitle: "Entrena tu mente sin calculadora · Álgebra y Precálculo",
+        inputHelpText: "Acepta enteros, fracciones (3/4) o decimales. Para raíces escribe 3sqrt(5). Presiona Enter para verificar.",
+        heroKicker: "¡Reta a tu cerebro!",
+        heroLine: "Elige un tema, responde rápido y construye tu racha 🔥",
+        statTopics: "temas",
+        statModes: "modos de tiempo",
+        statLangs: "idiomas",
+        keysHint: "Atajos: Enter para verificar / siguiente · 1–4 para opción múltiple",
+        bestStreakNow: "¡Racha de {n}!",
+        topicBreakdown: "Desempeño por tema",
+        msgGold: "¡Extraordinario! Dominas estos temas.",
+        msgSilver: "¡Muy buen trabajo! Ya casi lo tienes.",
+        msgBronze: "¡Vas bien! Repasa las pistas y vuelve a intentarlo.",
+        msgStart: "Cada intento cuenta. Usa las pistas y practica otra vez.",
+        pointsUnit: "pts",
+        tryKeys: "Presiona 1–4",
+        startHint: "Listo cuando tú lo estés"
+      });
+      Object.assign(I18N.en, {
+        appTitle: "Mental Math",
+        appSubtitle: "Train your brain, no calculator · Algebra & Precalculus",
+        inputHelpText: "Accepts integers, fractions (3/4) or decimals. For roots type 3sqrt(5). Press Enter to check.",
+        heroKicker: "Challenge your brain!",
+        heroLine: "Pick a topic, answer fast and build your streak 🔥",
+        statTopics: "topics",
+        statModes: "timer modes",
+        statLangs: "languages",
+        keysHint: "Shortcuts: Enter to check / next · 1–4 for multiple choice",
+        bestStreakNow: "{n} in a row!",
+        topicBreakdown: "Performance by topic",
+        msgGold: "Outstanding! You've mastered these topics.",
+        msgSilver: "Great work! You're almost there.",
+        msgBronze: "Good progress! Review the hints and try again.",
+        msgStart: "Every attempt counts. Use the hints and practise again.",
+        pointsUnit: "pts",
+        tryKeys: "Press 1–4",
+        startHint: "Ready when you are"
+      });
+
+      const TOPIC_STYLE = {
+        1:  { accent: "#0ea5e9", icon: "ℝ" },
+        2:  { accent: "#8b5cf6", icon: "xⁿ" },
+        3:  { accent: "#ec4899", icon: "( )²" },
+        4:  { accent: "#f59e0b", icon: "a:b" },
+        5:  { accent: "#10b981", icon: "=" },
+        6:  { accent: "#6366f1", icon: "{ }" },
+        7:  { accent: "#ef4444", icon: "≤" },
+        8:  { accent: "#14b8a6", icon: "f(x)" },
+        9:  { accent: "#3b82f6", icon: "m" },
+        10: { accent: "#f97316", icon: "x²" },
+        11: { accent: "#a855f7", icon: "Pₙ" },
+        12: { accent: "#22c55e", icon: "Σ" }
+      };
+      function topicStyle(id) {
+        return TOPIC_STYLE[Number(id)] || { accent: "#6366f1", icon: "∗" };
+      }
+
+      // Language: ?lang=es or ?lang=en in the URL; English by default
+      try {
+        const urlLang = new URLSearchParams(window.location.search).get("lang");
+        state.lang = urlLang === "es" ? "es" : "en";
+      } catch (_e) {
+        state.lang = "en";
+      }
+      document.documentElement.lang = state.lang;
+
+      let fxShownForIndex = -1;
+
+      function launchConfetti() {
+        const colors = ["#6366f1", "#0ea5e9", "#ec4899", "#f59e0b", "#22c55e", "#f97316"];
+        for (let i = 0; i < 46; i++) {
+          const el = document.createElement("span");
+          el.className = "confetti-piece";
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.background = colors[i % colors.length];
+          el.style.setProperty("--dx", (Math.random() * 200 - 100).toFixed(0) + "px");
+          el.style.setProperty("--rot", (Math.random() * 900 - 450).toFixed(0) + "deg");
+          el.style.setProperty("--dur", (1 + Math.random() * 0.9).toFixed(2) + "s");
+          el.style.animationDelay = (Math.random() * 0.25).toFixed(2) + "s";
+          if (i % 3 === 0) el.style.borderRadius = "50%";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2400);
+        }
+      }
+
+      /* =====================================================================
+         8. UI RENDERERS (SETUP, PRACTICE, SUMMARY)
+         ===================================================================== */
+      function renderHeader() {
+        const compact = state.screen !== "setup";
+        return `
+          <header class="hero relative overflow-hidden rounded-3xl text-white ${compact ? "p-4 sm:p-5" : "p-5 sm:p-8"} mb-5">
+            <div class="hero-pattern absolute inset-0 opacity-60" aria-hidden="true"></div>
+            <div class="absolute -right-10 -top-16 w-56 h-56 rounded-full bg-white/10" aria-hidden="true"></div>
+            <div class="absolute right-24 -bottom-20 w-40 h-40 rounded-full bg-pink-400/20" aria-hidden="true"></div>
+
+            <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="shrink-0 ${compact ? "w-11 h-11 text-xl" : "w-14 h-14 sm:w-16 sm:h-16 text-2xl sm:text-3xl"} rounded-2xl bg-white/15 border border-white/30 grid place-items-center font-display font-black">
+                  ∑
+                </div>
+                <div class="min-w-0">
+                  ${compact ? "" : `<div class="text-xs font-bold uppercase tracking-[0.18em] text-white/80">${t("heroKicker")}</div>`}
+                  <h1 class="font-display font-extrabold tracking-tight ${compact ? "text-xl sm:text-2xl" : "text-3xl sm:text-4xl lg:text-5xl"} leading-tight">
+                    ${t("appTitle")}
+                  </h1>
+                  <p class="text-sm ${compact ? "hidden sm:block" : "sm:text-base"} text-white/85 mt-0.5">${compact ? t("appSubtitle") : t("heroLine")}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+                <button type="button" id="lang-toggle-btn" aria-label="${t("langAria")}"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-indigo-700 hover:bg-indigo-50 shadow-lg shadow-indigo-900/20 transition cursor-pointer">
+                  <span aria-hidden="true">🌐</span><span>${t("langButton")}</span>
+                </button>
+              </div>
+            </div>
+
+            ${
+              compact
+                ? ""
+                : `
+              <div class="relative mt-5 flex flex-wrap gap-2 text-xs sm:text-sm font-semibold">
+                <span class="px-3 py-1.5 rounded-full bg-white/15 border border-white/25">📚 12 ${t("statTopics")}</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/15 border border-white/25">⏱️ 3 ${t("statModes")}</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/15 border border-white/25">🌎 2 ${t("statLangs")}</span>
+              </div>`
+            }
+          </header>
+        `;
+      }
+
+      function renderSetupScreen() {
+        const isAll = state.selectedTopic === "all";
+        const topicCardsHtml = TOPICS.map((topic, idx) => {
+          const active = !isAll && Number(state.selectedTopic) === topic.id;
+          const st = topicStyle(topic.id);
+          const title = state.lang === "es" ? topic.es : topic.en;
+          const desc = state.lang === "es" ? topic.esDesc : topic.enDesc;
+          return `
+            <button type="button" data-topic-id="${topic.id}" aria-pressed="${active}"
+              style="--accent:${st.accent}; animation-delay:${idx * 25}ms"
+              class="topic-select-btn topic-card animate-fade-in ${active ? "is-active" : ""} text-left p-4 rounded-2xl cursor-pointer flex gap-3.5 items-start">
+              <span class="topic-icon shrink-0 w-12 h-12 rounded-xl grid place-items-center font-display font-extrabold text-lg">${st.icon}</span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:${st.accent}">${t("topicCol")} ${topic.id}</span>
+                  ${active ? `<span class="topic-check w-5 h-5 rounded-full grid place-items-center text-[11px] font-black">✓</span>` : ""}
+                </span>
+                <span class="block font-display font-bold text-slate-900 text-base leading-snug mt-0.5">${title}</span>
+                <span class="block text-xs text-slate-500 mt-1 leading-relaxed">${desc}</span>
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        const chip = (cls, attr, val, active, label) => `
+          <button type="button" ${attr}="${val}"
+            class="${cls} chip-toggle ${active ? "is-active" : ""} py-2.5 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-300 cursor-pointer">
+            ${label}
+          </button>`;
+
+        return `
+          <main class="space-y-5 animate-fade-in">
+            <section class="glass rounded-3xl p-4 sm:p-6">
+              <div class="flex items-start gap-3 mb-4">
+                <span class="w-8 h-8 rounded-full bg-indigo-600 text-white grid place-items-center font-display font-black shrink-0">1</span>
+                <div>
+                  <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">${t("selectTopicHeading").replace(/^1\.\s*/, "")}</h2>
+                  <p class="text-sm text-slate-500 mt-0.5">${t("selectTopicSub")}</p>
+                </div>
+              </div>
+
+              <button type="button" data-topic-id="all" aria-pressed="${isAll}" style="--accent:#6366f1"
+                class="topic-select-btn topic-card ${isAll ? "is-active" : ""} w-full text-left p-4 sm:p-5 rounded-2xl cursor-pointer mb-4 flex items-center gap-4">
+                <span class="shrink-0 w-14 h-14 rounded-2xl grid place-items-center text-2xl text-white shadow-lg"
+                  style="background: conic-gradient(from 200deg, #6366f1, #0ea5e9, #22c55e, #f59e0b, #ec4899, #6366f1);">🎲</span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">MIX · 1–12</span>
+                  <span class="block font-display font-bold text-lg sm:text-xl text-slate-900">${t("allTopicsTitle")}</span>
+                  <span class="block text-xs sm:text-sm text-slate-500">${t("allTopicsDesc")}</span>
+                </span>
+                ${isAll ? `<span class="topic-check w-7 h-7 rounded-full grid place-items-center text-sm font-black shrink-0">✓</span>` : ""}
+              </button>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${topicCardsHtml}
+              </div>
+            </section>
+
+            <section class="glass rounded-3xl p-4 sm:p-6">
+              <div class="flex items-start gap-3 mb-4">
+                <span class="w-8 h-8 rounded-full bg-indigo-600 text-white grid place-items-center font-display font-black shrink-0">2</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">${t("configHeading").replace(/^2\.\s*/, "")}</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                <div>
+                  <div class="text-sm font-bold text-slate-700 mb-2">🔢 ${t("numQuestionsLabel")}</div>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    ${[5, 10, 15].map((n) => chip("q-count-btn", "data-q-count", n, state.numQuestions === n, `${n}`)).join("")}
+                  </div>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-slate-700 mb-2">⏱️ ${t("timerModeLabel")}</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    ${[
+                      { id: "relaxed", label: "🧘 " + t("timerRelaxed") },
+                      { id: "session", label: "⏱️ " + t("timerSession") },
+                      { id: "question", label: "⚡ " + t("timerQuestion") }
+                    ].map((m) => chip("timer-mode-btn", "data-timer-mode", m.id, state.timerMode === m.id, m.label)).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="text-sm text-slate-600">
+                  <div class="font-semibold">${t("selectedTopicPrefix")}</div>
+                  <div class="font-display font-bold text-lg text-indigo-700">${getTopicName(state.selectedTopic)}</div>
+                </div>
+                <button type="button" id="start-session-btn"
+                  class="btn-cta w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-lg font-display font-extrabold cursor-pointer">
+                  <span>🚀</span><span>${t("startSessionBtn")}</span>
+                </button>
+              </div>
+            </section>
+          </main>
+        `;
+      }
+
+      function renderPracticeScreen() {
+        const q = state.questions[state.currentIndex];
+        const topicObj = TOPICS.find((item) => item.id === q.topicId);
+        const st = topicStyle(q.topicId);
+        const topicLabel = topicObj ? (state.lang === "es" ? topicObj.es : topicObj.en) : getTopicName(q.topicId);
+
+        const total = state.questions.length;
+        const progressPct = Math.round((state.currentIndex / total) * 100);
+        const promptHtml = state.lang === "es" ? q.promptEs : q.promptEn;
+        const hintHtml = state.lang === "es" ? q.hintEs : q.hintEn;
+
+        const showTimer = state.timerMode !== "relaxed";
+        const timerDisplay = state.timerMode === "question" ? `${state.questionSecondsLeft}s` : formatDuration(state.elapsedSeconds);
+        const urgent = state.timerMode === "question" && state.questionSecondsLeft <= 5 && state.feedback === null;
+        const hot = state.streak >= 3;
+
+        const isAnswered = state.feedback !== null && state.feedback.status !== "warning";
+        const fb = state.feedback;
+
+        let feedbackBoxHtml = "";
+        if (fb) {
+          const s = fb.status;
+          const styles = {
+            correct: ["bg-emerald-50 border-emerald-300 text-emerald-900", "bg-emerald-500", "✓"],
+            incorrect: ["bg-rose-50 border-rose-300 text-rose-900", "bg-rose-500", "✕"],
+            timeout: ["bg-rose-50 border-rose-300 text-rose-900", "bg-rose-500", "⏰"],
+            skipped: ["bg-amber-50 border-amber-300 text-amber-900", "bg-amber-500", "↷"],
+            warning: ["bg-amber-50 border-amber-300 text-amber-900", "bg-amber-500", "!"]
+          }[s] || ["bg-slate-50 border-slate-300 text-slate-900", "bg-slate-500", "i"];
+          const streakNote = s === "correct" && state.streak >= 2
+            ? `<div class="text-xs font-bold text-orange-600 mt-1">🔥 ${t("bestStreakNow", { n: state.streak })}</div>` : "";
+          feedbackBoxHtml = `
+            <div role="status" class="mt-5 p-4 rounded-2xl border-2 ${styles[0]} animate-pop flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-full ${styles[1]} text-white grid place-items-center text-lg font-black shrink-0">${styles[2]}</span>
+                <div class="text-sm sm:text-base font-semibold pt-1.5">${fb.message}${streakNote}</div>
+              </div>
+              ${
+                s !== "warning"
+                  ? `<button type="button" id="next-question-btn"
+                      class="btn-primary w-full sm:w-auto shrink-0 px-6 py-3 rounded-xl text-sm font-bold cursor-pointer">
+                      ${state.currentIndex + 1 < total ? t("nextBtn") : t("finishBtn")} → <kbd class="key ml-1">Enter</kbd>
+                    </button>`
+                  : ""
+              }
+            </div>
+          `;
+        }
+
+        const letters = ["A", "B", "C", "D"];
+        const correctChoice = String(q.answer);
+        const answerArea =
+          state.answerMode === "input"
+            ? `
+              <form id="answer-form" class="mt-6 space-y-2.5" autocomplete="off">
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <input type="text" id="answer-input" inputmode="text"
+                    value="${escapeAttr(state.currentInput)}" ${isAnswered ? "disabled" : ""}
+                    autocomplete="off" autocapitalize="off" spellcheck="false"
+                    placeholder="${escapeAttr(t("answerPlaceholder"))}"
+                    aria-label="${escapeAttr(t("answerPlaceholder"))}"
+                    class="answer-input flex-1 px-5 py-4 rounded-2xl border-2 border-slate-200 focus:outline-none text-lg font-semibold text-slate-900 bg-white disabled:bg-slate-50 disabled:text-slate-500 transition" />
+                  <button type="submit" id="check-answer-btn" ${isAnswered ? "disabled" : ""}
+                    class="btn-primary px-7 py-4 rounded-2xl text-base font-bold cursor-pointer shrink-0">
+                    ${t("checkBtn")}
+                  </button>
+                  <button type="button" id="skip-question-btn" ${isAnswered ? "disabled" : ""}
+                    class="px-5 py-4 rounded-2xl text-sm font-bold bg-white border-2 border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shrink-0">
+                    ${t("skipBtn")} ↷
+                  </button>
+                </div>
+                <p class="text-xs text-slate-500">${t("inputHelpText")}</p>
+              </form>`
+            : `
+              <div class="mt-6 space-y-3">
+                <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">${t("mcHint")} <span class="normal-case font-semibold text-slate-400">· ${t("tryKeys")}</span></p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${q.choices
+                    .map((choice, i) => {
+                      const display = (q.choiceTexMap && q.choiceTexMap[choice]) || `\\(${escapeHtml(choice)}\\)`;
+                      let cls = "";
+                      if (isAnswered) {
+                        if (choice === correctChoice) cls = "is-correct";
+                        else if (state.currentInput === choice) cls = "is-wrong";
+                      }
+                      return `
+                        <button type="button" data-mc-choice="${escapeAttr(choice)}" ${isAnswered ? "disabled" : ""}
+                          class="mc-choice-btn mc-choice ${cls} p-4 rounded-2xl text-left font-bold text-lg flex items-center gap-3 cursor-pointer disabled:cursor-default">
+                          <span class="mc-letter w-9 h-9 rounded-xl grid place-items-center font-display font-extrabold text-sm shrink-0">${letters[i] || i + 1}</span>
+                          <span class="flex-1">${display}</span>
+                          <kbd class="key hidden sm:inline-block">${i + 1}</kbd>
+                        </button>`;
+                    })
+                    .join("")}
+                </div>
+                <div class="flex justify-end pt-1">
+                  <button type="button" id="skip-question-btn" ${isAnswered ? "disabled" : ""}
+                    class="px-4 py-2 rounded-xl text-xs font-bold bg-white border-2 border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer">
+                    ${t("skipBtn")} ↷
+                  </button>
+                </div>
+              </div>`;
+
+        const shake = fb && (fb.status === "incorrect" || fb.status === "timeout") && fxShownForIndex !== state.currentIndex;
+
+        return `
+          <main class="space-y-4 animate-fade-in">
+            <div class="glass rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <button type="button" id="quit-session-btn"
+                  class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition cursor-pointer">
+                  ← ${t("quitBtn")}
+                </button>
+                <span class="font-display text-sm sm:text-base font-bold text-slate-800">
+                  ${t("questionProgress", { current: state.currentIndex + 1, total })}
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+                <div class="stat-chip px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200">
+                  ⭐ ${t("scoreLabel")}: <span class="tabular-nums">${state.score}</span>
+                </div>
+                <div class="stat-chip px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 ${hot ? "streak-hot" : ""}">
+                  🔥 ${t("streakLabel")}: <span class="tabular-nums">${state.streak}</span>
+                </div>
+                ${
+                  showTimer
+                    ? `<div id="timer-chip" class="stat-chip px-3 py-1.5 rounded-xl bg-slate-50 text-slate-800 border border-slate-200 ${urgent ? "timer-urgent" : ""}">
+                        ⏱️ ${t("timeLabel")}: <span id="live-timer-value" class="tabular-nums">${timerDisplay}</span>
+                      </div>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <div class="progress-track w-full h-3 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${state.currentIndex}">
+              <div class="progress-fill h-full rounded-full transition-all duration-500" style="width:${Math.max(progressPct, 3)}%"></div>
+            </div>
+
+            <section id="question-card" style="--accent:${st.accent}"
+              class="question-card glass rounded-3xl p-5 sm:p-8 ${shake ? "animate-shake" : ""}">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <span class="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full text-xs font-bold text-white" style="background:${st.accent}">
+                  <span class="w-6 h-6 rounded-full bg-white/25 grid place-items-center font-display">${st.icon}</span>
+                  ${topicObj ? topicObj.id + ". " : ""}${topicLabel}
+                </span>
+                <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                  ${[["input", t("modeInput"), "⌨️"], ["mc", t("modeMc"), "🔘"]]
+                    .map(([id, label, ic]) => `
+                      <button type="button" data-ans-mode="${id}"
+                        class="ans-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                          state.answerMode === id ? "bg-white text-indigo-700 shadow" : "text-slate-500 hover:text-slate-800"
+                        }">${ic} ${label}</button>`)
+                    .join("")}
+                </div>
+              </div>
+
+              <div class="font-display text-xl sm:text-3xl font-bold text-slate-900 leading-relaxed py-4 sm:py-6">
+                ${promptHtml}
+              </div>
+
+              <div>
+                <button type="button" id="hint-toggle-btn"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+                  <span>💡</span><span>${state.showHint ? t("hintToggleHide") : t("hintToggleShow")}</span>
+                </button>
+                ${
+                  state.showHint
+                    ? `<div class="mt-3 p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200 text-sm text-amber-950 animate-pop">
+                        <span class="font-bold">${t("hintLabel")}:</span> ${hintHtml}
+                      </div>`
+                    : ""
+                }
+              </div>
+
+              ${answerArea}
+              ${feedbackBoxHtml}
+            </section>
+
+            <p class="text-center text-xs text-slate-400 hidden sm:block">${t("keysHint")}</p>
+          </main>
+        `;
+      }
+
+      function summaryMessage(acc) {
+        if (acc >= 90) return { medal: "🏆", text: t("msgGold"), color: "#f59e0b" };
+        if (acc >= 70) return { medal: "🌟", text: t("msgSilver"), color: "#6366f1" };
+        if (acc >= 50) return { medal: "💪", text: t("msgBronze"), color: "#0ea5e9" };
+        return { medal: "📘", text: t("msgStart"), color: "#ec4899" };
+      }
+
+      function renderSummaryScreen() {
+        const total = state.history.length || 1;
+        const correctCount = state.history.filter((h) => h.status === "correct").length;
+        const accuracy = Math.round((correctCount / total) * 100);
+        const msg = summaryMessage(accuracy);
+        const R = 52;
+        const C = 2 * Math.PI * R;
+        const offset = C * (1 - accuracy / 100);
+
+        // Per-topic breakdown
+        const byTopic = {};
+        for (const h of state.history) {
+          const key = h.topicId;
+          if (!byTopic[key]) byTopic[key] = { ok: 0, n: 0 };
+          byTopic[key].n += 1;
+          if (h.status === "correct") byTopic[key].ok += 1;
+        }
+        const topicRows = Object.keys(byTopic)
+          .map(Number)
+          .sort((a, b) => a - b)
+          .map((id) => {
+            const st = topicStyle(id);
+            const tp = TOPICS.find((x) => x.id === id);
+            const pct = Math.round((byTopic[id].ok / byTopic[id].n) * 100);
+            return `
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg grid place-items-center text-white text-xs font-display font-extrabold shrink-0" style="background:${st.accent}">${st.icon}</span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                    <span class="truncate">${tp ? (state.lang === "es" ? tp.es : tp.en) : ""}</span>
+                    <span class="tabular-nums shrink-0 ml-2">${byTopic[id].ok}/${byTopic[id].n}</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="h-full rounded-full" style="width:${pct}%; background:${st.accent}"></div>
+                  </div>
+                </div>
+              </div>`;
+          })
+          .join("");
+
+        const rowsHtml = state.history
+          .map((item) => {
+            const map = {
+              correct: ["bg-emerald-100 text-emerald-800", "✓ " + t("statusCorrect")],
+              incorrect: ["bg-rose-100 text-rose-800", "✕ " + t("statusIncorrect")],
+              timeout: ["bg-rose-100 text-rose-800", "⏰ " + t("statusTimeout")],
+              skipped: ["bg-slate-100 text-slate-600", "↷ " + t("statusSkipped")]
+            };
+            const [badge, label] = map[item.status] || map.skipped;
+            const st = topicStyle(item.topicId);
+            return `
+              <tr class="border-b border-slate-100 last:border-b-0 hover:bg-indigo-50/40">
+                <td class="py-3 px-3 text-sm font-display font-bold text-slate-700">${item.number}</td>
+                <td class="py-3 px-3 text-xs sm:text-sm text-slate-700">
+                  <span class="inline-block w-2.5 h-2.5 rounded-full mr-1.5 align-middle" style="background:${st.accent}"></span>${escapeHtml(item.topic)}
+                </td>
+                <td class="py-3 px-3 text-sm text-slate-800 whitespace-nowrap no-mathjax">${escapeHtml(item.userAnswer)}</td>
+                <td class="py-3 px-3 text-sm font-semibold text-slate-900 whitespace-nowrap">${item.expectedTex || `\\(${escapeHtml(item.expected)}\\)`}</td>
+                <td class="py-3 px-3 whitespace-nowrap"><span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold ${badge}">${label}</span></td>
+              </tr>`;
+          })
+          .join("");
+
+        return `
+          <main class="space-y-5 animate-fade-in">
+            <section class="glass rounded-3xl p-5 sm:p-7">
+              <div class="flex flex-col md:flex-row md:items-center gap-6">
+                <div class="relative w-36 h-36 shrink-0 mx-auto md:mx-0 animate-pop">
+                  <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                    <defs>
+                      <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#0ea5e9"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="${R}" fill="none" stroke-width="12" class="ring-track"/>
+                    <circle cx="60" cy="60" r="${R}" fill="none" stroke="url(#ringGrad)" stroke-width="12" stroke-linecap="round"
+                      class="ring-fill" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"/>
+                  </svg>
+                  <div class="absolute inset-0 grid place-items-center text-center">
+                    <div>
+                      <div class="font-display text-3xl font-black text-slate-900 tabular-nums">${accuracy}%</div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${t("statAccuracy")}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex-1 text-center md:text-left">
+                  <div class="text-xs font-extrabold uppercase tracking-widest text-indigo-600">${getTopicName(state.selectedTopic)}</div>
+                  <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">${msg.medal} ${t("summaryTitle")}</h2>
+                  <p class="text-base font-semibold mt-1" style="color:${msg.color}">${msg.text}</p>
+                  <p class="text-sm text-slate-500 mt-1">${t("summarySubtitle")}</p>
+                  <div class="flex flex-wrap justify-center md:justify-start gap-2.5 mt-4">
+                    <button type="button" id="copy-summary-btn"
+                      class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold cursor-pointer">
+                      <span>${state.copiedSummary ? "✓" : "📋"}</span><span>${state.copiedSummary ? t("copiedBtn") : t("copySummaryBtn")}</span>
+                    </button>
+                    <button type="button" id="download-summary-btn"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border-2 border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+                      <span>⬇</span><span>${t("downloadSummaryBtn")}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+                ${[
+                  ["⭐", t("summaryScoreLabel"), `${state.score} <span class="text-sm font-bold text-slate-400">${t("pointsUnit")}</span>`, "from-indigo-50 to-white border-indigo-200"],
+                  ["✅", t("statCorrect"), `${correctCount}/${state.history.length}`, "from-emerald-50 to-white border-emerald-200"],
+                  ["🔥", t("statBestStreak"), `${state.bestStreak}`, "from-orange-50 to-white border-orange-200"],
+                  ["⏱️", t("statTotalTime"), formatDuration(state.elapsedSeconds), "from-sky-50 to-white border-sky-200"]
+                ]
+                  .map(([ic, label, val, cls], i) => `
+                    <div class="p-4 rounded-2xl bg-gradient-to-br ${cls} border animate-pop" style="animation-delay:${i * 70}ms">
+                      <div class="text-xs font-bold text-slate-500">${ic} ${label}</div>
+                      <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 tabular-nums">${val}</div>
+                    </div>`)
+                  .join("")}
+              </div>
+
+              ${
+                Object.keys(byTopic).length > 1
+                  ? `<h3 class="font-display text-lg font-bold text-slate-900 mb-3">${t("topicBreakdown")}</h3>
+                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 mb-6">${topicRows}</div>`
+                  : ""
+              }
+
+              <h3 class="font-display text-lg font-bold text-slate-900 mb-3">${t("reviewHeading")}</h3>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                      <th class="py-3 px-3">${t("questionCol")}</th>
+                      <th class="py-3 px-3">${t("topicCol")}</th>
+                      <th class="py-3 px-3">${t("yourAnswerCol")}</th>
+                      <th class="py-3 px-3">${t("expectedCol")}</th>
+                      <th class="py-3 px-3">${t("statusCol")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row gap-3 justify-end">
+                <button type="button" id="change-config-btn"
+                  class="px-5 py-3 rounded-2xl text-sm font-bold bg-white border-2 border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                  ${t("changeConfigBtn")}
+                </button>
+                <button type="button" id="practice-again-btn"
+                  class="btn-cta px-7 py-3 rounded-2xl text-base font-display font-extrabold cursor-pointer">
+                  ↻ ${t("practiceAgainBtn")}
+                </button>
+              </div>
+            </section>
+          </main>
+        `;
+      }
+
+      function renderErrorScreen() {
+        return `
+          <div class="glass rounded-3xl p-6 border-2 border-rose-200 text-rose-950 space-y-3">
+            <h2 class="font-display text-lg font-bold">⚠️ ${t("errorBoundaryTitle")}</h2>
+            <p class="text-sm font-mono bg-rose-50 p-3 rounded-lg border border-rose-200">${escapeHtml(state.fatalError)}</p>
+            <button type="button" id="error-reload-btn"
+              class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer">
+              ${t("errorBoundaryReload")}
+            </button>
+          </div>
+        `;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, "&#39;");
+      }
+
+      /* =====================================================================
+         9. MAIN RENDER & EVENT BINDING
+         ===================================================================== */
+      function render() {
+        const root = document.getElementById("app");
+        if (!root) return;
+
+        try {
+          if (state.fatalError) {
+            root.innerHTML = renderErrorScreen();
+            const reloadBtn = document.getElementById("error-reload-btn");
+            if (reloadBtn) {
+              reloadBtn.addEventListener("click", () => {
+                state.fatalError = null;
+                returnToSetup();
+              });
+            }
+            return;
+          }
+
+          let bodyHtml = "";
+          if (state.screen === "setup") bodyHtml = renderSetupScreen();
+          else if (state.screen === "practice") bodyHtml = renderPracticeScreen();
+          else if (state.screen === "summary") bodyHtml = renderSummaryScreen();
+
+          root.innerHTML = renderHeader() + bodyHtml;
+          bindEvents();
+          typesetMath([root]);
+
+          // One-time effects per answered question
+          if (state.screen === "practice" && state.feedback && state.feedback.status !== "warning"
+              && fxShownForIndex !== state.currentIndex) {
+            fxShownForIndex = state.currentIndex;
+            if (state.feedback.status === "correct") launchConfetti();
+          }
+          if (state.screen === "practice" && state.feedback === null) {
+            fxShownForIndex = -1;
+          }
+        } catch (err) {
+          state.fatalError = err && err.message ? err.message : String(err);
+          root.innerHTML = renderErrorScreen();
+        }
+      }
+
+      window.__mmTypeset = function () {
+        typesetMath([document.getElementById("app")]);
+      };
+
+      // Keep the urgent-timer style in sync without full re-render
+      const baseUpdateTimer = updateTimerDisplayOnly;
+      updateTimerDisplayOnly = function () {
+        baseUpdateTimer();
+        const chipEl = document.getElementById("timer-chip");
+        if (chipEl && state.timerMode === "question") {
+          chipEl.classList.toggle("timer-urgent", state.questionSecondsLeft <= 5);
+        }
+      };
+
+      function bindEvents() {
+        const on = (id, fn) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("click", fn);
+        };
+
+        on("lang-toggle-btn", toggleLanguage);
+
+        document.querySelectorAll(".topic-select-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const raw = btn.getAttribute("data-topic-id");
+            state.selectedTopic = raw === "all" ? "all" : Number(raw);
+            render();
+          });
+        });
+
+        document.querySelectorAll(".q-count-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.numQuestions = Number(btn.getAttribute("data-q-count"));
+            render();
+          });
+        });
+
+        document.querySelectorAll(".timer-mode-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.timerMode = btn.getAttribute("data-timer-mode");
+            render();
+          });
+        });
+
+        on("start-session-btn", startSession);
+
+        document.querySelectorAll(".ans-mode-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (state.feedback && state.feedback.status !== "warning") return;
+            state.answerMode = btn.getAttribute("data-ans-mode");
+            render();
+            focusInputBox();
+          });
+        });
+
+        const inputEl = document.getElementById("answer-input");
+        if (inputEl) {
+          inputEl.addEventListener("input", (e) => {
+            state.currentInput = e.target.value;
+          });
+        }
+
+        const formEl = document.getElementById("answer-form");
+        if (formEl) {
+          formEl.addEventListener("submit", (e) => {
+            e.preventDefault();
+            submitAnswer();
+          });
+        }
+
+        document.querySelectorAll(".mc-choice-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (state.feedback && state.feedback.status !== "warning") return;
+            const chosen = btn.getAttribute("data-mc-choice");
+            state.currentInput = chosen;
+            submitAnswer(chosen);
+          });
+        });
+
+        on("hint-toggle-btn", () => {
+          state.showHint = !state.showHint;
+          render();
+          focusInputBox();
+        });
+
+        on("skip-question-btn", skipQuestion);
+        on("next-question-btn", nextQuestion);
+        on("quit-session-btn", returnToSetup);
+        on("copy-summary-btn", copySummaryToClipboard);
+        on("download-summary-btn", downloadSummaryReport);
+        on("practice-again-btn", startSession);
+        on("change-config-btn", returnToSetup);
+      }
+
+      // Keyboard: Enter advances after feedback; 1–4 picks a multiple-choice option
+      document.addEventListener("keydown", (e) => {
+        if (state.screen !== "practice") return;
+        const answered = state.feedback && state.feedback.status !== "warning";
+        const tag = (e.target && e.target.tagName) || "";
+
+        if (e.key === "Enter" && answered && tag !== "BUTTON") {
+          e.preventDefault();
+          nextQuestion();
+          return;
+        }
+        if (!answered && state.answerMode === "mc" && /^[1-4]$/.test(e.key) && tag !== "INPUT") {
+          const q = state.questions[state.currentIndex];
+          const choice = q && q.choices[Number(e.key) - 1];
+          if (choice !== undefined) {
+            e.preventDefault();
+            state.currentInput = choice;
+            submitAnswer(choice);
+          }
+        }
+      });
+
+      // Initialize app
+      render();
+    })();
+  </script>
+</body>
+</html>
