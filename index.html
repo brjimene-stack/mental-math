@@ -842,16 +842,17 @@
             topicId: 2,
             promptEs: `En \\(\\frac{x^{${e1}} \\cdot x^{${e2}}}{x^{${e3}}} = x^k\\), ¿cuál es el valor de \\(k\\)?`,
             promptEn: `In \\(\\frac{x^{${e1}} \\cdot x^{${e2}}}{x^{${e3}}} = x^k\\), what is the value of \\(k\\)?`,
-            hintEs: `Suma exponentes al multiplicar \\(${e1} + ${e2}\\) y resta el del denominador \\(- ${e3}\\).`,
-            hintEn: `Add exponents when multiplying \\(${e1} + ${e2}\\) and subtract the denominator exponent \\(- ${e3}\\).`,
+            hintEs: `Al multiplicar se suman los exponentes: \\(${e1} + ${e2} = ${e1 + e2}\\). Al dividir se restan: \\(${e1 + e2} - ${e3}\\).`,
+            hintEn: `When multiplying, add the exponents: \\(${e1} + ${e2} = ${e1 + e2}\\). When dividing, subtract: \\(${e1 + e2} - ${e3}\\).`,
             answer: String(ans),
             answerTex: `\\(${ans}\\)`,
             accepted: [String(ans)],
-            choices: buildMultipleChoice(ans, [e1 + e2 + e3, e1 * e2 - e3, e1 + e2 - e3 + 2])
+            choices: buildMultipleChoice(ans, [e1 + e2 + e3, e1 * e2 - e3, e1 + e2])
           };
         }
         if (variant === 2) {
-          const root = randInt(3, 12);
+          // Square-free radicands only, so a√b is truly in simplest form
+          const root = pickRandom([2, 3, 5, 6, 7, 10, 11]);
           const outside = randInt(2, 5);
           const radicand = outside * outside * root;
           const ansStr = `${outside}√${root}`;
@@ -861,13 +862,13 @@
           const d3 = `${root}√${outside}`;
           return {
             topicId: 2,
-            promptEs: `Simplifica la raíz: \\(\\sqrt{${radicand}}\\) (escribe como \\(a\\sqrt{b}\\))`,
-            promptEn: `Simplify the radical: \\(\\sqrt{${radicand}}\\) (write as \\(a\\sqrt{b}\\))`,
-            hintEs: `Observa que \\(${radicand} = ${outside * outside} \\times ${root}\\), y \\(\\sqrt{${outside * outside}} = ${outside}\\).`,
-            hintEn: `Notice \\(${radicand} = ${outside * outside} \\times ${root}\\), and \\(\\sqrt{${outside * outside}} = ${outside}\\).`,
+            promptEs: `Simplifica: \\(\\sqrt{${radicand}}\\). Escribe tu respuesta como \\(a\\sqrt{b}\\) (teclea, por ejemplo, 3sqrt(5)).`,
+            promptEn: `Simplify: \\(\\sqrt{${radicand}}\\). Write your answer as \\(a\\sqrt{b}\\) (type, for example, 3sqrt(5)).`,
+            hintEs: `Busca el mayor cuadrado perfecto que divida a \\(${radicand}\\): \\(${radicand} = ${outside * outside} \\times ${root}\\), y \\(\\sqrt{${outside * outside}} = ${outside}\\).`,
+            hintEn: `Look for the largest perfect square that divides \\(${radicand}\\): \\(${radicand} = ${outside * outside} \\times ${root}\\), and \\(\\sqrt{${outside * outside}} = ${outside}\\).`,
             answer: ansStr,
             answerTex: ansTex,
-            accepted: [ansStr, `${outside}*sqrt(${root})`, `${outside}sqrt(${root})`],
+            accepted: [ansStr, `${outside}*sqrt(${root})`, `${outside}sqrt(${root})`, `${outside}sqrt${root}`, `${outside}*√${root}`],
             choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
             choiceTexMap: {
               [ansStr]: ansTex,
@@ -878,29 +879,38 @@
           };
         }
         if (variant === 3) {
+          // Coefficient pairs whose product is an exact power of 10
+          const pair = pickRandom([
+            { a: 2, b: 5, k: 1 },
+            { a: 5, b: 2, k: 1 },
+            { a: 4, b: 25, k: 2 },
+            { a: 25, b: 4, k: 2 },
+            { a: 5, b: 20, k: 2 },
+            { a: 8, b: 125, k: 3 }
+          ]);
           const p1 = randInt(2, 6);
           const p2 = randInt(2, 5);
-          const expAns = p1 + p2;
-          const ansStr = `10^${expAns}`;
-          const ansTex = `\\(10^{${expAns}}\\)`;
-          const d1 = `10^${p1 + p2 - 1}`;
-          const d2 = `10^${p1 * p2}`;
-          const d3 = `10^${p1 + p2 + 1}`;
+          const n = p1 + p2 + pair.k;
+          const ansStr = `10^${n}`;
+          const ansTex = `\\(10^{${n}}\\)`;
+          const d1 = `10^${p1 + p2}`;        // forgot the extra power from a·b
+          const d2 = `10^${p1 * p2}`;        // multiplied the exponents
+          const d3 = `${pair.a * pair.b}×10^${p1 + p2 + pair.k}`; // kept the coefficient too
           return {
             topicId: 2,
-            promptEs: `Escribe como potencia de 10: \\((2 \\times 10^{${p1}})(5 \\times 10^{${p2}})\\)`,
-            promptEn: `Write as a power of 10: \\((2 \\times 10^{${p1}})(5 \\times 10^{${p2}})\\)`,
-            hintEs: `\\(2 \\times 5 = 10\\) (aporta una potencia extra de 10) y \\(10^{${p1}} \\cdot 10^{${p2}} = 10^{${p1 + p2}}\\).`,
-            hintEn: `\\(2 \\times 5 = 10\\) (gives one more factor of 10) and \\(10^{${p1}} \\cdot 10^{${p2}} = 10^{${p1 + p2}}\\).`,
+            promptEs: `Multiplica y escribe el resultado como una sola potencia de 10, \\(10^n\\): \\((${pair.a} \\times 10^{${p1}})(${pair.b} \\times 10^{${p2}})\\)`,
+            promptEn: `Multiply and write the result as a single power of 10, \\(10^n\\): \\((${pair.a} \\times 10^{${p1}})(${pair.b} \\times 10^{${p2}})\\)`,
+            hintEs: `Multiplica los coeficientes: \\(${pair.a} \\times ${pair.b} = ${pair.a * pair.b} = 10^{${pair.k}}\\). Multiplica las potencias: \\(10^{${p1}} \\cdot 10^{${p2}} = 10^{${p1 + p2}}\\). Junta todo: \\(10^{${pair.k}} \\cdot 10^{${p1 + p2}}\\). Teclea tu respuesta como 10^n.`,
+            hintEn: `Multiply the coefficients: \\(${pair.a} \\times ${pair.b} = ${pair.a * pair.b} = 10^{${pair.k}}\\). Multiply the powers: \\(10^{${p1}} \\cdot 10^{${p2}} = 10^{${p1 + p2}}\\). Put them together: \\(10^{${pair.k}} \\cdot 10^{${p1 + p2}}\\). Type your answer as 10^n.`,
             answer: ansStr,
             answerTex: ansTex,
-            accepted: [ansStr, `10**${expAns}`, `10^{${expAns}}`, String(expAns)],
+            accepted: [ansStr, `10**${n}`, `10^{${n}}`, `1x10^${n}`, `1×10^${n}`, `1*10^${n}`, `1e${n}`],
             choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
             choiceTexMap: {
               [ansStr]: ansTex,
-              [d1]: `\\(10^{${p1 + p2 - 1}}\\)`,
+              [d1]: `\\(10^{${p1 + p2}}\\)`,
               [d2]: `\\(10^{${p1 * p2}}\\)`,
-              [d3]: `\\(10^{${p1 + p2 + 1}}\\)`
+              [d3]: `\\(${pair.a * pair.b} \\times 10^{${p1 + p2 + pair.k}}\\)`
             }
           };
         }
@@ -910,14 +920,14 @@
         const ansStr = `1/${val}`;
         const ansTex = `\\(\\frac{1}{${val}}\\)`;
         const d1 = `-${val}`;
-        const d2 = String(-1 / val);
-        const d3 = `1/${val * base}`;
+        const d2 = `-1/${val}`;
+        const d3 = `1/${base * negExp}`;
         return {
           topicId: 2,
-          promptEs: `Evalúa como fracción: \\(${base}^{-${negExp}}\\)`,
-          promptEn: `Evaluate as a fraction: \\(${base}^{-${negExp}}\\)`,
-          hintEs: `Un exponente negativo indica recíproco: \\(a^{-n} = \\frac{1}{a^n}\\). Calcula \\(${base}^{${negExp}} = ${val}\\).`,
-          hintEn: `A negative exponent means reciprocal: \\(a^{-n} = \\frac{1}{a^n}\\). Compute \\(${base}^{${negExp}} = ${val}\\).`,
+          promptEs: `Evalúa y escribe como fracción: \\(${base}^{-${negExp}}\\)`,
+          promptEn: `Evaluate and write as a fraction: \\(${base}^{-${negExp}}\\)`,
+          hintEs: `Un exponente negativo indica recíproco, no un número negativo: \\(a^{-n} = \\frac{1}{a^n}\\). Calcula \\(${base}^{${negExp}} = ${val}\\).`,
+          hintEn: `A negative exponent means reciprocal, not a negative number: \\(a^{-n} = \\frac{1}{a^n}\\). Compute \\(${base}^{${negExp}} = ${val}\\).`,
           answer: ansStr,
           answerTex: ansTex,
           accepted: [ansStr, String(1 / val)],
@@ -926,7 +936,7 @@
             [ansStr]: ansTex,
             [d1]: `\\(-${val}\\)`,
             [d2]: `\\(-\\frac{1}{${val}}\\)`,
-            [d3]: `\\(\\frac{1}{${val * base}}\\)`
+            [d3]: `\\(\\frac{1}{${base * negExp}}\\)`
           }
         };
       }
