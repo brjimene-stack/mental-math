@@ -984,18 +984,19 @@
         }
         if (variant === 3) {
           const r1 = randInt(1, 6);
-          const r2 = randInt(2, 7);
+          let r2 = randInt(2, 7);
+          while (r2 === r1) r2 = randInt(2, 7);
           const b = r1 + r2;
           const c = r1 * r2;
           const ansStr = `(x+${r1})(x+${r2})`;
           const ansTex = `\\((x + ${r1})(x + ${r2})\\)`;
-          const d1 = `(x+${r1 + 1})(x+${Math.max(1, r2 - 1)})`;
+          const d1 = `(x+${r1})(x-${r2})`;
           const d2 = `(x-${r1})(x-${r2})`;
-          const d3 = `(x+${c})(x+1)`;
+          const d3 = `(x-${r1})(x+${r2})`;
           return {
             topicId: 3,
-            promptEs: `Factoriza: \\(x^2 + ${b}x + ${c}\\)`,
-            promptEn: `Factor: \\(x^2 + ${b}x + ${c}\\)`,
+            promptEs: `Factoriza: \\(x^2 + ${b}x + ${c}\\) (teclea, por ejemplo, (x+1)(x+2))`,
+            promptEn: `Factor: \\(x^2 + ${b}x + ${c}\\) (type, for example, (x+1)(x+2))`,
             hintEs: `Busca dos números que sumen \\(${b}\\) y multipliquen \\(${c}\\): son \\(${r1}\\) y \\(${r2}\\).`,
             hintEn: `Find two numbers that add to \\(${b}\\) and multiply to \\(${c}\\): they are \\(${r1}\\) and \\(${r2}\\).`,
             answer: ansStr,
@@ -1004,9 +1005,9 @@
             choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
             choiceTexMap: {
               [ansStr]: ansTex,
-              [d1]: `\\((x + ${r1 + 1})(x + ${Math.max(1, r2 - 1)})\\)`,
+              [d1]: `\\((x + ${r1})(x - ${r2})\\)`,
               [d2]: `\\((x - ${r1})(x - ${r2})\\)`,
-              [d3]: `\\((x + ${c})(x + 1)\\)`
+              [d3]: `\\((x - ${r1})(x + ${r2})\\)`
             }
           };
         }
@@ -1015,10 +1016,10 @@
         const ans = a * a + 2 * a * b + b * b;
         return {
           topicId: 3,
-          promptEs: `Desarrolla \\((${a} + ${b})^2\\) mentalmente`,
-          promptEn: `Expand \\((${a} + ${b})^2\\) mentally`,
-          hintEs: `Suma primero \\(${a} + ${b} = ${a + b}\\), y luego eleva al cuadrado.`,
-          hintEn: `Add first: \\(${a} + ${b} = ${a + b}\\), then square it.`,
+          promptEs: `Calcula mentalmente: \\((${a} + ${b})^2\\)`,
+          promptEn: `Evaluate mentally: \\((${a} + ${b})^2\\)`,
+          hintEs: `Suma primero \\(${a} + ${b} = ${a + b}\\) y luego eleva al cuadrado. Comprueba con \\(a^2 + 2ab + b^2 = ${a * a} + ${2 * a * b} + ${b * b}\\). Cuidado: no es \\(${a}^2 + ${b}^2\\).`,
+          hintEn: `Add first: \\(${a} + ${b} = ${a + b}\\), then square it. Check with \\(a^2 + 2ab + b^2 = ${a * a} + ${2 * a * b} + ${b * b}\\). Careful: it is not \\(${a}^2 + ${b}^2\\).`,
           answer: String(ans),
           answerTex: `\\(${ans}\\)`,
           accepted: [String(ans)],
@@ -1187,40 +1188,47 @@
         const c1 = a1 * x + b1 * y;
 
         const a2 = randInt(1, 3);
-        const b2 = -randInt(1, 3);
-        const c2 = a2 * x + b2 * y;
+        const nb2 = randInt(1, 3); // positive size of the y-coefficient in eq. 2
+        const c2 = a2 * x - nb2 * y;
 
-        const askSum = randInt(1, 3);
-        const t1a = a1 === 1 ? "" : String(a1);
-        const t1b = b1 === 1 ? "" : String(b1);
-        const t2a = a2 === 1 ? "" : String(a2);
-        const t2b = Math.abs(b2) === 1 ? "" : String(Math.abs(b2));
-        const eq1 = `${t1a}x + ${t1b}y = ${c1}`;
-        const eq2 = `${t2a}x - ${t2b}y = ${c2}`;
+        const coef = (v) => (v === 1 ? "" : String(v));
+        const eq1 = `${coef(a1)}x + ${coef(b1)}y = ${c1}`;
+        const eq2 = `${coef(a2)}x - ${coef(nb2)}y = ${c2}`;
 
-        if (askSum === 1) {
+        // Elimination of y: multiply eq1 by nb2 and eq2 by b1, then add
+        const kx = a1 * nb2 + a2 * b1;
+        const kc = c1 * nb2 + c2 * b1;
+        const elimEs = nb2 === b1
+          ? `Suma las dos ecuaciones para eliminar \\(y\\): \\(${kx / b1}x = ${kc / b1}\\).`
+          : `Multiplica la 1.ª ecuación por \\(${nb2}\\) y la 2.ª por \\(${b1}\\), y súmalas para eliminar \\(y\\): \\(${kx}x = ${kc}\\).`;
+        const elimEn = nb2 === b1
+          ? `Add the two equations to eliminate \\(y\\): \\(${kx / b1}x = ${kc / b1}\\).`
+          : `Multiply equation 1 by \\(${nb2}\\) and equation 2 by \\(${b1}\\), then add them to eliminate \\(y\\): \\(${kx}x = ${kc}\\).`;
+
+        const ask = randInt(1, 3);
+        if (ask === 1) {
           return {
             topicId: 6,
-            promptEs: `Dado el sistema \\(${eq1}\\) y \\(${eq2}\\), halla \\(x\\).`,
-            promptEn: `Given the system \\(${eq1}\\) and \\(${eq2}\\), find \\(x\\).`,
-            hintEs: `Prueba valores o suma/combina las ecuaciones para eliminar una variable.`,
-            hintEn: `Test values or combine equations to eliminate one variable.`,
+            promptEs: `Resuelve el sistema \\(${eq1}\\) y \\(${eq2}\\). ¿Cuánto vale \\(x\\)?`,
+            promptEn: `Solve the system \\(${eq1}\\) and \\(${eq2}\\). What is \\(x\\)?`,
+            hintEs: elimEs,
+            hintEn: elimEn,
             answer: String(x),
             answerTex: `\\(${x}\\)`,
-            accepted: [String(x)],
+            accepted: [String(x), `x=${x}`],
             choices: buildMultipleChoice(x, [y, x + y, -x])
           };
         }
-        if (askSum === 2) {
+        if (ask === 2) {
           return {
             topicId: 6,
-            promptEs: `Dado el sistema \\(${eq1}\\) y \\(${eq2}\\), halla \\(y\\).`,
-            promptEn: `Given the system \\(${eq1}\\) and \\(${eq2}\\), find \\(y\\).`,
-            hintEs: `Sustituye \\(x = ${x}\\) en la primera ecuación para despejar \\(y\\).`,
-            hintEn: `Substitute \\(x = ${x}\\) into the first equation to solve for \\(y\\).`,
+            promptEs: `Resuelve el sistema \\(${eq1}\\) y \\(${eq2}\\). ¿Cuánto vale \\(y\\)?`,
+            promptEn: `Solve the system \\(${eq1}\\) and \\(${eq2}\\). What is \\(y\\)?`,
+            hintEs: `${elimEs} Después sustituye \\(x = ${x}\\) en la 1.ª ecuación y despeja \\(y\\).`,
+            hintEn: `${elimEn} Then substitute \\(x = ${x}\\) into equation 1 and solve for \\(y\\).`,
             answer: String(y),
             answerTex: `\\(${y}\\)`,
-            accepted: [String(y)],
+            accepted: [String(y), `y=${y}`],
             choices: buildMultipleChoice(y, [x, x + y, -y])
           };
         }
@@ -1229,8 +1237,8 @@
           topicId: 6,
           promptEs: `Si \\(${eq1}\\) y \\(${eq2}\\), ¿cuál es el valor de \\(x + y\\)?`,
           promptEn: `If \\(${eq1}\\) and \\(${eq2}\\), what is the value of \\(x + y\\)?`,
-          hintEs: `Encuentra \\(x = ${x}\\) e \\(y = ${y}\\), y súmalos.`,
-          hintEn: `Find \\(x = ${x}\\) and \\(y = ${y}\\), then add them together.`,
+          hintEs: `${elimEs} Luego halla \\(y\\) con la 1.ª ecuación y suma \\(x + y\\).`,
+          hintEn: `${elimEn} Then find \\(y\\) from equation 1 and add \\(x + y\\).`,
           answer: String(sumAns),
           answerTex: `\\(${sumAns}\\)`,
           accepted: [String(sumAns)],
@@ -1243,32 +1251,30 @@
         const variant = randInt(1, 3);
         if (variant === 1) {
           const a = -randInt(2, 6);
-          const boundary = randInt(-6, 8);
+          let boundary = randInt(-6, 8);
+          if (boundary === 0) boundary = 3;
           const b = randInt(1, 8);
           const rhs = a * boundary + b;
-          const flips = a < 0;
-          const symbol = flips ? "≥" : "≤";
-          const texSym = flips ? "\\ge" : "\\le";
-          const ansStr = `x${symbol}${boundary}`;
-          const ansTex = `\\(x ${texSym} ${boundary}\\)`;
+          const ansStr = `x≥${boundary}`;
+          const ansTex = `\\(x \\ge ${boundary}\\)`;
           const d1 = `x≤${boundary}`;
           const d2 = `x≥${-boundary}`;
-          const d3 = `x<${boundary}`;
+          const d3 = `x>${boundary}`;
           return {
             topicId: 7,
-            promptEs: `Resuelve: \\(${a}x + ${b} \\le ${rhs}\\) (escribe como \\(x \\ge k\\))`,
-            promptEn: `Solve: \\(${a}x + ${b} \\le ${rhs}\\) (write as \\(x \\ge k\\))`,
-            hintEs: `Resta \\(${b}\\) y divide entre \\(${a}\\). ¡Al dividir entre un número negativo se invierte el signo \\(\\le\\) a \\(\\ge\\)!`,
-            hintEn: `Subtract \\(${b}\\) and divide by \\(${a}\\). Dividing by a negative flips \\(\\le\\) to \\(\\ge\\)!`,
+            promptEs: `Resuelve para \\(x\\): \\(${a}x + ${b} \\le ${rhs}\\) (teclea, por ejemplo, x>=3 o x<=3)`,
+            promptEn: `Solve for \\(x\\): \\(${a}x + ${b} \\le ${rhs}\\) (type, for example, x>=3 or x<=3)`,
+            hintEs: `Resta \\(${b}\\): \\(${a}x \\le ${rhs - b}\\). Luego divide entre \\(${a}\\). ¡Al dividir entre un número negativo se invierte el signo de la desigualdad!`,
+            hintEn: `Subtract \\(${b}\\): \\(${a}x \\le ${rhs - b}\\). Then divide by \\(${a}\\). Dividing by a negative number flips the inequality sign!`,
             answer: ansStr,
             answerTex: ansTex,
-            accepted: [ansStr, `x ${symbol} ${boundary}`, `x >= ${boundary}`, `x>=${boundary}`],
+            accepted: [ansStr, `x>=${boundary}`, `${boundary}<=x`, `${boundary}≤x`],
             choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
             choiceTexMap: {
               [ansStr]: ansTex,
               [d1]: `\\(x \\le ${boundary}\\)`,
               [d2]: `\\(x \\ge ${-boundary}\\)`,
-              [d3]: `\\(x < ${boundary}\\)`
+              [d3]: `\\(x > ${boundary}\\)`
             }
           };
         }
@@ -1284,13 +1290,13 @@
           const d3 = `x>${boundary + 1}`;
           return {
             topicId: 7,
-            promptEs: `Resuelve: \\(${a}x - ${b} > ${rhs}\\) (escribe como \\(x > k\\))`,
-            promptEn: `Solve: \\(${a}x - ${b} > ${rhs}\\) (write as \\(x > k\\))`,
-            hintEs: `Suma \\(${b}\\) a ambos lados (\\(${a}x > ${rhs + b}\\)) y divide entre \\(${a}\\).`,
-            hintEn: `Add \\(${b}\\) to both sides (\\(${a}x > ${rhs + b}\\)) and divide by \\(${a}\\).`,
+            promptEs: `Resuelve para \\(x\\): \\(${a}x - ${b} > ${rhs}\\) (teclea, por ejemplo, x>3 o x<3)`,
+            promptEn: `Solve for \\(x\\): \\(${a}x - ${b} > ${rhs}\\) (type, for example, x>3 or x<3)`,
+            hintEs: `Suma \\(${b}\\) a ambos lados: \\(${a}x > ${rhs + b}\\). Luego divide entre \\(${a}\\) (positivo, el signo no cambia).`,
+            hintEn: `Add \\(${b}\\) to both sides: \\(${a}x > ${rhs + b}\\). Then divide by \\(${a}\\) (positive, so the sign stays the same).`,
             answer: ansStr,
             answerTex: ansTex,
-            accepted: [ansStr, `x > ${boundary}`],
+            accepted: [ansStr, `${boundary}<x`],
             choices: buildMultipleChoice(ansStr, [d1, d2, d3]),
             choiceTexMap: {
               [ansStr]: ansTex,
@@ -1306,13 +1312,18 @@
         const outsideVal = hi + 2;
         return {
           topicId: 7,
-          promptEs: `¿Cuál de estos valores satisface \\(${lo} < x \\le ${hi}\\)?`,
-          promptEn: `Which value satisfies \\(${lo} < x \\le ${hi}\\)?`,
-          hintEs: `Busca un número estrictamente mayor que \\(${lo}\\) y menor o igual que \\(${hi}\\).`,
-          hintEn: `Look for a number strictly greater than \\(${lo}\\) and less than or equal to \\(${hi}\\).`,
+          promptEs: `Escribe un valor de \\(x\\) que cumpla \\(${lo} < x \\le ${hi}\\).`,
+          promptEn: `Give a value of \\(x\\) that satisfies \\(${lo} < x \\le ${hi}\\).`,
+          hintEs: `Busca un número estrictamente mayor que \\(${lo}\\) y menor o igual que \\(${hi}\\). ¿El \\(${lo}\\) cuenta? ¿Y el \\(${hi}\\)?`,
+          hintEn: `Look for a number strictly greater than \\(${lo}\\) and less than or equal to \\(${hi}\\). Does \\(${lo}\\) count? Does \\(${hi}\\)?`,
           answer: String(testVal),
           answerTex: `\\(${testVal}\\)`,
           accepted: [String(testVal)],
+          // Any number in the interval is correct when typed
+          validate: (raw) => {
+            const v = parseNumericOrFraction(String(raw).replace(/^x\s*=\s*/i, ""));
+            return !Number.isNaN(v) && v > lo && v <= hi;
+          },
           choices: buildMultipleChoice(testVal, [lo, outsideVal, lo - 1])
         };
       }
@@ -1358,8 +1369,8 @@
         const excl = randInt(2, 12);
         return {
           topicId: 8,
-          promptEs: `¿Para qué valor de \\(x\\) está excluido del dominio de \\(f(x) = \\frac{5}{x - ${excl}}\\)?`,
-          promptEn: `For what value of \\(x\\) is it excluded from the domain of \\(f(x) = \\frac{5}{x - ${excl}}\\)?`,
+          promptEs: `¿Qué valor de \\(x\\) está excluido del dominio de \\(f(x) = \\frac{5}{x - ${excl}}\\)?`,
+          promptEn: `Which value of \\(x\\) is excluded from the domain of \\(f(x) = \\frac{5}{x - ${excl}}\\)?`,
           hintEs: `El denominador no puede ser cero: \\(x - ${excl} = 0\\).`,
           hintEn: `The denominator cannot be zero: \\(x - ${excl} = 0\\).`,
           answer: String(excl),
@@ -1393,16 +1404,35 @@
         if (variant === 2) {
           const m = randInt(2, 8);
           const b = randInt(1, 10);
+          if (Math.random() < 0.5) {
+            return {
+              topicId: 9,
+              promptEs: `¿Cuál es la pendiente de una recta paralela a \\(y = ${m}x + ${b}\\)?`,
+              promptEn: `What is the slope of a line parallel to \\(y = ${m}x + ${b}\\)?`,
+              hintEs: `Las rectas paralelas tienen la misma pendiente; la ordenada al origen no importa.`,
+              hintEn: `Parallel lines have the same slope; the y-intercept does not matter.`,
+              answer: String(m),
+              answerTex: `\\(${m}\\)`,
+              accepted: [String(m)],
+              choices: buildMultipleChoice(m, [b, -m, `-1/${m}`]),
+              choiceTexMap: { [`-1/${m}`]: `\\(-\\frac{1}{${m}}\\)` }
+            };
+          }
+          const ansStr = `-1/${m}`;
           return {
             topicId: 9,
-            promptEs: `¿Cuál es la pendiente de una recta paralela a \\(y = ${m}x + ${b}\\)?`,
-            promptEn: `What is the slope of a line parallel to \\(y = ${m}x + ${b}\\)?`,
-            hintEs: `Las rectas paralelas tienen la misma pendiente.`,
-            hintEn: `Parallel lines have the exact same slope.`,
-            answer: String(m),
-            answerTex: `\\(${m}\\)`,
-            accepted: [String(m)],
-            choices: buildMultipleChoice(m, [b, -m, m + 2])
+            promptEs: `¿Cuál es la pendiente de una recta perpendicular a \\(y = ${m}x + ${b}\\)?`,
+            promptEn: `What is the slope of a line perpendicular to \\(y = ${m}x + ${b}\\)?`,
+            hintEs: `Las pendientes de rectas perpendiculares son recíprocas y de signo contrario: \\(m_1 \\cdot m_2 = -1\\).`,
+            hintEn: `Perpendicular slopes are negative reciprocals: \\(m_1 \\cdot m_2 = -1\\).`,
+            answer: ansStr,
+            answerTex: `\\(-\\frac{1}{${m}}\\)`,
+            accepted: [ansStr, String(-1 / m)],
+            choices: buildMultipleChoice(ansStr, [`1/${m}`, `-${m}`, String(m)]),
+            choiceTexMap: {
+              [ansStr]: `\\(-\\frac{1}{${m}}\\)`,
+              [`1/${m}`]: `\\(\\frac{1}{${m}}\\)`
+            }
           };
         }
         const m = randInt(2, 6);
@@ -1414,8 +1444,8 @@
           topicId: 9,
           promptEs: `Para la función lineal \\(f(x) = ${m}x${bTex}\\), halla \\(f(${x})\\).`,
           promptEn: `For the linear function \\(f(x) = ${m}x${bTex}\\), find \\(f(${x})\\).`,
-          hintEs: `Multiplica \\(${m}\\) por \\(${x}\\) y luego suma \\(${b}\\).`,
-          hintEn: `Multiply \\(${m}\\) by \\(${x}\\) and then add \\(${b}\\).`,
+          hintEs: `Multiplica \\(${m} \\times ${x} = ${m * x}\\) y luego ${b >= 0 ? "suma" : "resta"} \\(${Math.abs(b)}\\).`,
+          hintEn: `Multiply \\(${m} \\times ${x} = ${m * x}\\), then ${b >= 0 ? "add" : "subtract"} \\(${Math.abs(b)}\\).`,
           answer: String(y),
           answerTex: `\\(${y}\\)`,
           accepted: [String(y)],
@@ -1428,34 +1458,37 @@
         const variant = randInt(1, 3);
         if (variant === 1) {
           const a = pickRandom([1, 2, -1, -2]);
-          const h = randInt(-6, 7);
-          const k = randInt(-8, 9);
-          const insideTex = h >= 0 ? `x - ${h}` : `x + ${Math.abs(h)}`;
+          let h = randInt(-6, 7);
+          if (h === 0) h = 4;
+          let k = randInt(-8, 9);
+          if (Math.abs(k) === Math.abs(h)) k = k + 1;
+          const insideTex = h > 0 ? `x - ${h}` : `x + ${Math.abs(h)}`;
           const kTex = texSignedTerm(k, "");
           const aTex = a === 1 ? "" : a === -1 ? "-" : String(a);
           return {
             topicId: 10,
-            promptEs: `Halla el valor \\(h\\) del eje de simetría (\\(x = h\\)) de \\(f(x) = ${aTex}(${insideTex})^2${kTex}\\).`,
-            promptEn: `Find the axis of symmetry value \\(h\\) (\\(x = h\\)) for \\(f(x) = ${aTex}(${insideTex})^2${kTex}\\).`,
-            hintEs: `En la forma \\(a(x - h)^2 + k\\), el vértice es \\((h, k)\\). Observa el signo dentro del paréntesis.`,
-            hintEn: `In vertex form \\(a(x - h)^2 + k\\), the vertex is \\((h, k)\\). Watch the sign inside the parentheses.`,
+            promptEs: `¿Cuál es el eje de simetría de \\(f(x) = ${aTex}(${insideTex})^2${kTex}\\)? Escribe el valor de \\(h\\) en \\(x = h\\).`,
+            promptEn: `What is the axis of symmetry of \\(f(x) = ${aTex}(${insideTex})^2${kTex}\\)? Give the value of \\(h\\) in \\(x = h\\).`,
+            hintEs: `En la forma \\(a(x - h)^2 + k\\), el vértice es \\((h, k)\\). Pregúntate qué valor de \\(x\\) hace cero \\((${insideTex})\\).`,
+            hintEn: `In vertex form \\(a(x - h)^2 + k\\), the vertex is \\((h, k)\\). Ask yourself which value of \\(x\\) makes \\((${insideTex})\\) equal to zero.`,
             answer: String(h),
             answerTex: `\\(${h}\\)`,
-            accepted: [String(h), `x=${h}`, `x = ${h}`],
+            accepted: [String(h), `x=${h}`],
             choices: buildMultipleChoice(h, [-h, k, -k])
           };
         }
         if (variant === 2) {
           const n = randInt(2, 8);
-          const c = randInt(-10, 12);
+          let c = randInt(-10, 12);
+          if (c === 0) c = 5;
           const ans = n * n + c;
           const cTex = texSignedTerm(c, "");
           return {
             topicId: 10,
             promptEs: `Si \\(f(x) = x^2${cTex}\\), calcula \\(f(${n})\\).`,
             promptEn: `If \\(f(x) = x^2${cTex}\\), compute \\(f(${n})\\).`,
-            hintEs: `Calcula \\(${n}^2 = ${n * n}\\) y luego \\(${c >= 0 ? "suma " + c : "resta " + Math.abs(c)}\\).`,
-            hintEn: `Compute \\(${n}^2 = ${n * n}\\) and then \\(${c >= 0 ? "add " + c : "subtract " + Math.abs(c)}\\).`,
+            hintEs: `Calcula \\(${n}^2 = ${n * n}\\) y luego ${c >= 0 ? "suma" : "resta"} \\(${Math.abs(c)}\\).`,
+            hintEn: `Compute \\(${n}^2 = ${n * n}\\) and then ${c >= 0 ? "add" : "subtract"} \\(${Math.abs(c)}\\).`,
             answer: String(ans),
             answerTex: `\\(${ans}\\)`,
             accepted: [String(ans)],
@@ -1463,37 +1496,40 @@
           };
         }
         const b = randInt(2, 6);
-        const a = 1;
-        const c = randInt(-3, 3);
-        const disc = b * b - 4 * a * c;
+        let c = randInt(-3, 3);
+        if (c === 0) c = -2;
+        const disc = b * b - 4 * c;
         const cTex = texSignedTerm(c, "");
         return {
           topicId: 10,
           promptEs: `Calcula el discriminante \\(b^2 - 4ac\\) de \\(x^2 + ${b}x${cTex} = 0\\).`,
           promptEn: `Compute the discriminant \\(b^2 - 4ac\\) of \\(x^2 + ${b}x${cTex} = 0\\).`,
-          hintEs: `Aquí \\(a = 1\\), \\(b = ${b}\\), \\(c = ${c}\\). Haz \\((${b})^2 - 4(1)(${c})\\).`,
-          hintEn: `Here \\(a = 1\\), \\(b = ${b}\\), \\(c = ${c}\\). Compute \\((${b})^2 - 4(1)(${c})\\).`,
+          hintEs: `Aquí \\(a = 1\\), \\(b = ${b}\\), \\(c = ${c}\\). Calcula \\(${b}^2 - 4(1)(${c}) = ${b * b} ${c < 0 ? "+" : "-"} ${Math.abs(4 * c)}\\).`,
+          hintEn: `Here \\(a = 1\\), \\(b = ${b}\\), \\(c = ${c}\\). Compute \\(${b}^2 - 4(1)(${c}) = ${b * b} ${c < 0 ? "+" : "-"} ${Math.abs(4 * c)}\\).`,
           answer: String(disc),
           answerTex: `\\(${disc}\\)`,
           accepted: [String(disc)],
-          choices: buildMultipleChoice(disc, [b * b + 4 * a * c, b - 4 * c, disc + 4])
+          choices: buildMultipleChoice(disc, [b * b + 4 * c, b - 4 * c, disc + 4])
         };
       }
 
       // Topic 11: Polynomial Functions
       function genTopic11PolynomialFunctions() {
         const variant = randInt(1, 3);
+        const leadTex = (coef, power) =>
+          (coef === 1 ? "" : coef === -1 ? "-" : String(coef)) + power;
         if (variant === 1) {
           const deg = randInt(3, 6);
-          const lead = randInt(-7, 9);
+          let lead = randInt(-7, 9);
+          if (lead === 0) lead = 3;
           const c2 = randInt(1, 6);
           const c0 = randInt(1, 10);
           return {
             topicId: 11,
-            promptEs: `¿Cuál es el grado del polinomio \\(P(x) = ${lead}x^{${deg}} + ${c2}x^2 - ${c0}\\)?`,
-            promptEn: `What is the degree of the polynomial \\(P(x) = ${lead}x^{${deg}} + ${c2}x^2 - ${c0}\\)?`,
-            hintEs: `El grado de un polinomio es el mayor exponente de \\(x\\) con coeficiente distinto de cero.`,
-            hintEn: `The degree of a polynomial is the highest power of \\(x\\) with a non-zero coefficient.`,
+            promptEs: `¿Cuál es el grado del polinomio \\(P(x) = ${c2}x^2 ${lead < 0 ? "-" : "+"} ${leadTex(Math.abs(lead), `x^{${deg}}`)} - ${c0}\\)?`,
+            promptEn: `What is the degree of the polynomial \\(P(x) = ${c2}x^2 ${lead < 0 ? "-" : "+"} ${leadTex(Math.abs(lead), `x^{${deg}}`)} - ${c0}\\)?`,
+            hintEs: `El grado es el mayor exponente de \\(x\\) con coeficiente distinto de cero, sin importar el orden en que estén escritos los términos.`,
+            hintEn: `The degree is the highest power of \\(x\\) with a non-zero coefficient, no matter the order the terms are written in.`,
             answer: String(deg),
             answerTex: `\\(${deg}\\)`,
             accepted: [String(deg)],
@@ -1506,32 +1542,34 @@
           const a1 = randInt(1, 7);
           const a0 = randInt(-5, 8);
           const ans = a3 + a2 + a1 + a0;
-          const pTex = `${a3}x^3${texSignedTerm(a2, "x^2")}${texSignedTerm(a1, "x")}${texSignedTerm(a0, "")}`;
+          const pTex = `${leadTex(a3, "x^3")}${texSignedTerm(a2, "x^2")}${texSignedTerm(a1, "x")}${texSignedTerm(a0, "")}`;
           return {
             topicId: 11,
             promptEs: `Calcula \\(P(1)\\) para \\(P(x) = ${pTex}\\).`,
             promptEn: `Find \\(P(1)\\) for \\(P(x) = ${pTex}\\).`,
-            hintEs: `Cuando \\(x = 1\\), cada potencia de \\(x\\) vale \\(1\\); basta con sumar los coeficientes y el término constante.`,
-            hintEn: `When \\(x = 1\\), every power of \\(x\\) equals \\(1\\); just add the coefficients and constant term.`,
+            hintEs: `Cuando \\(x = 1\\), cada potencia de \\(x\\) vale \\(1\\): basta con sumar todos los coeficientes, incluido el término constante.`,
+            hintEn: `When \\(x = 1\\), every power of \\(x\\) equals \\(1\\): just add all the coefficients, including the constant term.`,
             answer: String(ans),
             answerTex: `\\(${ans}\\)`,
             accepted: [String(ans)],
             choices: buildMultipleChoice(ans, [a0, a3 + a0, ans + 2])
           };
         }
-        const r = randInt(-7, 8);
+        // Zero with a given multiplicity (x = -2 is also a zero, so we ask for the repeated one)
+        let r = randInt(-7, 8);
+        while (r === 0 || r === -2) r = randInt(-7, 8);
         const k = randInt(2, 5);
-        const signTex = r >= 0 ? `x - ${r}` : `x + ${Math.abs(r)}`;
+        const signTex = r > 0 ? `x - ${r}` : `x + ${Math.abs(r)}`;
         return {
           topicId: 11,
-          promptEs: `¿Cuál es un cero real de \\(P(x) = (x + 2)(${signTex})^{${k}}\\)?`,
-          promptEn: `What is a real zero of \\(P(x) = (x + 2)(${signTex})^{${k}}\\)?`,
-          hintEs: `Iguala el factor \\((${signTex})\\) a cero para hallar una raíz de \\(P(x)\\).`,
-          hintEn: `Set the factor \\((${signTex})\\) equal to zero to find a root of \\(P(x)\\).`,
+          promptEs: `\\(P(x) = (x + 2)(${signTex})^{${k}}\\). ¿Qué cero de \\(P\\) tiene multiplicidad \\(${k}\\)?`,
+          promptEn: `\\(P(x) = (x + 2)(${signTex})^{${k}}\\). Which zero of \\(P\\) has multiplicity \\(${k}\\)?`,
+          hintEs: `La multiplicidad es el exponente del factor. Iguala a cero el factor elevado a la \\(${k}\\): \\(${signTex} = 0\\).`,
+          hintEn: `The multiplicity is the exponent on the factor. Set the factor raised to the power \\(${k}\\) equal to zero: \\(${signTex} = 0\\).`,
           answer: String(r),
           answerTex: `\\(${r}\\)`,
-          accepted: [String(r)],
-          choices: buildMultipleChoice(r, [-r, -2, 2])
+          accepted: [String(r), `x=${r}`],
+          choices: buildMultipleChoice(r, [-r, -2, k])
         };
       }
 
@@ -1790,7 +1828,7 @@
         }
 
         clearTimers();
-        const correct = isAnswerCorrect(trimmed, q.accepted);
+        const correct = typeof q.validate === "function" ? q.validate(trimmed) : isAnswerCorrect(trimmed, q.accepted);
         if (correct) {
           recordAttempt("correct", trimmed);
           state.feedback = {
